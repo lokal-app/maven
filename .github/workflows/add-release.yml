@@ -6,6 +6,9 @@ name: Add a release
 # repository and the tag of its release. That release must carry a maven-repository.zip, which the library's own
 # workflow built and signed. tools/add_release.py checks it before anything is added; see the README.
 #
+# The checks, the list of who may publish and the trusted keys are on main, which only changes through a pull request.
+# What's published is on the `published` branch, which only this workflow writes to and which can't be rewritten.
+#
 # Nothing here uses a secret. The archive is public, and the commit is made with this workflow's own permission.
 on:
   workflow_dispatch:
@@ -37,8 +40,14 @@ jobs:
       LIBRARY: ${{ inputs.repository }}
       TAG: ${{ inputs.tag }}
     steps:
-      - name: Checkout
+      - name: Checkout the checks
         uses: actions/checkout@v7
+
+      - name: Checkout what's published
+        uses: actions/checkout@v7
+        with:
+          ref: published
+          path: published
 
       - name: Download the release's archive
         run: gh release download "$TAG" --repo "$LIBRARY" --pattern maven-repository.zip --dir "$RUNNER_TEMP/release"
@@ -46,17 +55,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Check the release and add it
-        run: python3 tools/add_release.py --repository "$LIBRARY" --tag "$TAG" --archive "$RUNNER_TEMP/release/maven-repository.zip"
+        run: python3 tools/add_release.py --repository "$LIBRARY" --tag "$TAG" --archive "$RUNNER_TEMP/release/maven-repository.zip" --published published
 
       - name: Commit
+        working-directory: published
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repository
+          git add --all
           git commit -m "Add $TAG of $LIBRARY"
           git push
 
-  # The repository as it is after the commit, served by GitHub Pages.
+  # What's published, as it is after the commit, served by GitHub Pages.
   deploy:
     needs: add
     uses: ./.github/workflows/deploy.yml

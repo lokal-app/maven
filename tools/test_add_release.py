@@ -51,7 +51,7 @@ class AddReleaseTest(unittest.TestCase):
 
     def setUp(self):
         self.root = Path(tempfile.mkdtemp(prefix="repo", dir=self.scratch))
-        (self.root / "repository").mkdir()
+        self.published_folder = Path(tempfile.mkdtemp(prefix="pub", dir=self.scratch))
         (self.root / "keys").mkdir()
         (self.root / "keys" / "lokal.asc").write_text(gpg(self.lokal, "--armor", "--export"))
         (self.root / "publishers.json").write_text(json.dumps({
@@ -91,10 +91,10 @@ class AddReleaseTest(unittest.TestCase):
         return {f"{base}.jar": f"jar of {artifact} {version}".encode(), f"{base}.pom": f"<project>{artifact} {version}</project>".encode()}
 
     def add(self, archive: Path, repository: str = CORE, tag: str = None, version: str = "1.0.0") -> str:
-        return add_release.add_release(repository, tag or f"core-v{version}", archive, root=self.root, now=NOW)
+        return add_release.add_release(repository, tag or f"core-v{version}", archive, self.published_folder, root=self.root, now=NOW)
 
     def published(self) -> list:
-        root = self.root / "repository"
+        root = self.published_folder
         return sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
 
     def refused(self, pattern: str, *arguments, **named):
@@ -108,7 +108,7 @@ class AddReleaseTest(unittest.TestCase):
     def test_a_signed_release_is_added_with_checksums_and_a_version_list(self):
         message = self.add(self.release(self.core("1.0.0")))
         self.assertIn("Added 1.0.0 of 1 artifacts", message)
-        folder = self.root / "repository/com/lokalapps/sdk/core/core-runtime"
+        folder = self.published_folder / "com/lokalapps/sdk/core/core-runtime"
         jar = folder / "1.0.0/core-runtime-1.0.0.jar"
         self.assertEqual(b"jar of core-runtime 1.0.0", jar.read_bytes())
         self.assertTrue((folder / "1.0.0/core-runtime-1.0.0.jar.asc").is_file())
@@ -124,7 +124,7 @@ class AddReleaseTest(unittest.TestCase):
     def test_later_releases_join_the_version_list_in_release_order(self):
         for version in ("1.0.0-rc.1", "1.0.0", "1.0.0-rc.2", "1.10.0", "1.2.0"):
             self.add(self.release(self.core(version)), version=version)
-        metadata = (self.root / "repository/com/lokalapps/sdk/core/core-runtime/maven-metadata.xml").read_text()
+        metadata = (self.published_folder / "com/lokalapps/sdk/core/core-runtime/maven-metadata.xml").read_text()
         versions = [line.strip()[9:-10] for line in metadata.splitlines() if line.strip().startswith("<version>")]
         self.assertEqual(["1.0.0-rc.1", "1.0.0-rc.2", "1.0.0", "1.2.0", "1.10.0"], versions)
         self.assertIn("<latest>1.10.0</latest>", metadata)
@@ -132,12 +132,12 @@ class AddReleaseTest(unittest.TestCase):
     def test_a_plugin_marker_under_a_sub_group_is_the_librarys_own(self):
         marker = self.core("1.0.0", "com.lokalapps.sdk.core.producer.gradle.plugin", "com/lokalapps/sdk/core/producer")
         self.add(self.release({**self.core("1.0.0"), **marker}))
-        self.assertTrue((self.root / "repository/com/lokalapps/sdk/core/producer/com.lokalapps.sdk.core.producer.gradle.plugin/maven-metadata.xml").is_file())
+        self.assertTrue((self.published_folder / "com/lokalapps/sdk/core/producer/com.lokalapps.sdk.core.producer.gradle.plugin/maven-metadata.xml").is_file())
 
     def test_the_archives_own_version_list_is_left_out(self):
         extra = {"com/lokalapps/sdk/core/core-runtime/maven-metadata.xml": b"<metadata>only this one</metadata>"}
         self.add(self.release(self.core("1.0.0"), extra=extra))
-        self.assertNotIn("only this one", (self.root / "repository/com/lokalapps/sdk/core/core-runtime/maven-metadata.xml").read_text())
+        self.assertNotIn("only this one", (self.published_folder / "com/lokalapps/sdk/core/core-runtime/maven-metadata.xml").read_text())
 
     def test_a_release_without_checksums_is_added_and_gets_them(self):
         self.add(self.release(self.core("1.0.0"), checksums=False))

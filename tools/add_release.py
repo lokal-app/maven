@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adds one release of a library to this Maven repository, after checking it.
 
-    tools/add_release.py --repository <owner/name> --tag <tag> --archive <maven-repository.zip>
+    tools/add_release.py --repository <owner/name> --tag <tag> --archive <maven-repository.zip> --published <folder>
 
 The archive is a Maven repository of that one release: group/artifact/version/files, each file with its signature
 beside it (<file>.asc). The library's own workflow built it and attached it to its release on GitHub; the "Add a
@@ -12,8 +12,11 @@ release" workflow downloaded it. Nothing in it is trusted until it has passed ev
 3. Every file is signed by a key in keys/, and the signature is good.
 4. Every checksum the archive carries matches its file.
 
-Then the files are copied into repository/, with checksums worked out here, and each library's list of versions
-(maven-metadata.xml) is written again. Any check that fails stops it before anything is copied.
+Then the files are copied into the published folder, with checksums worked out here, and each library's list of
+versions (maven-metadata.xml) is written again. Any check that fails stops it before anything is copied.
+
+The published folder is a checkout of the `published` branch: what GitHub Pages serves. This file, publishers.json and
+keys/ are on `main`, where a change needs a pull request.
 
 Needs Python 3.9 or later and gpg. No other packages.
 """
@@ -300,11 +303,14 @@ def copy_in(entries: list[Entry], unpacked: Path, repository_root: Path, now: da
         write_metadata(repository_root / folder, group, artifact, now)
 
 
-def add_release(repository: str, tag: str, archive: Path, root: Path = ROOT, now: datetime | None = None) -> str:
-    """Checks the release and adds it. Returns a line saying what was added. Raises Refused, with nothing changed."""
+def add_release(repository: str, tag: str, archive: Path, published: Path, root: Path = ROOT, now: datetime | None = None) -> str:
+    """
+    Checks the release and adds it to `published`. Returns a line saying what was added. Raises Refused, with nothing
+    changed. `root` holds publishers.json and keys/.
+    """
     publishers = json.loads((root / "publishers.json").read_text())
     groups = allowed_groups(publishers, repository)
-    repository_root = root / "repository"
+    repository_root = published
     with tempfile.TemporaryDirectory() as scratch:
         unpacked = Path(scratch) / "release"
         home = Path(scratch) / "gnupg"
@@ -326,9 +332,12 @@ def main() -> int:
     parser.add_argument("--repository", required=True, help="the library's GitHub repository, as owner/name")
     parser.add_argument("--tag", required=True, help="the tag of the release")
     parser.add_argument("--archive", required=True, type=Path, help="the release's maven-repository.zip")
+    parser.add_argument("--published", required=True, type=Path, help="a checkout of the published branch, to add the release to")
     arguments = parser.parse_args()
+    if not arguments.published.is_dir():
+        parser.error(f"{arguments.published} isn't a folder")
     try:
-        print(add_release(arguments.repository, arguments.tag, arguments.archive))
+        print(add_release(arguments.repository, arguments.tag, arguments.archive, arguments.published))
     except Refused as refused:
         print(f"::error::Not added: {refused}")
         print(f"Not added: {refused}", file=sys.stderr)

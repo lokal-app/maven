@@ -1,7 +1,7 @@
 name: Deploy
 
-# Puts repository/ online with GitHub Pages, as it is on main. "Add a release" runs it after each release; run it by
-# hand to put the repository online again without adding anything.
+# Puts the `published` branch online with GitHub Pages. "Add a release" runs it after each release; run it by hand to
+# put the repository online again without adding anything.
 on:
   workflow_call:
   workflow_dispatch:
@@ -24,11 +24,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # main as it is now, with the release just added, not the commit this run started from.
-      - name: Checkout
+      # The branch as it is now, with the release just added.
+      - name: Checkout what's published
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: published
+          path: published
 
       - name: Set up Pages
         uses: actions/configure-pages@v6
@@ -36,7 +37,7 @@ jobs:
       - name: Upload the repository
         uses: actions/upload-pages-artifact@v5
         with:
-          path: repository
+          path: published
 
       - name: Deploy
         id: deployment

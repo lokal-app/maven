@@ -50,9 +50,14 @@ A library doesn't write to this repository. This repository takes a release from
    - The archive holds one version, the one the tag names, and that version isn't published already.
    - Every file is signed by a key in [keys/](keys/), and the signature is good.
    - Every checksum in the archive matches its file.
-4. The files are copied into [repository/](repository/), with checksums worked out here, each library's list of versions is written again, and the commit is deployed to GitHub Pages.
+4. The files are copied onto the [`published`](https://github.com/lokal-app/maven/tree/published) branch, with checksums worked out here, each library's list of versions is written again, and that branch is deployed to GitHub Pages.
 
 No workflow here uses a secret. What proves a release is Lokal's is its signature.
+
+## Two branches
+
+- **`main`** has the checks, the list of who may publish and the trusted keys. It changes only through a pull request, and the checks' tests must pass.
+- **`published`** has what's served, and nothing else. The **Add a release** workflow is what writes to it. It can't be deleted or rewritten, so its history is the record of everything published.
 
 ## Adding a library
 
