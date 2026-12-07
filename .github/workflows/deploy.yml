@@ -5,7 +5,9 @@ name: Deploy
 #
 # Before anything goes online, tools/check_published.py checks every file on that branch: signed by a trusted key,
 # under a group someone may publish, unchanged. So a file that reached the branch without passing "Add a release" is
-# never served. The `github-pages` environment takes deployments from main only, so the checks that run are main's.
+# never served. A library's list of versions isn't signed; it must be exactly the list "Add a release" writes for the
+# versions there. The landing page that goes online is main's (site/index.html), whatever the branch has.
+# The `github-pages` environment takes deployments from main only, so the checks that run are main's.
 on:
   workflow_call:
   workflow_dispatch:
@@ -28,8 +30,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Neither checkout keeps the job's token: no step after them uses git.
       - name: Checkout the checks
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # The branch as it is now, with the release just added.
       - name: Checkout what's published
@@ -37,9 +42,16 @@ jobs:
         with:
           ref: published
           path: published
+          persist-credentials: false
 
       - name: Check everything that's published
         run: python3 tools/check_published.py --published published
+
+      # The two files of the branch that the check doesn't read aren't what goes online.
+      - name: Use main's landing page
+        run: |
+          rm -f published/.nojekyll
+          cp site/index.html published/index.html
 
       - name: Set up Pages
         uses: actions/configure-pages@v6

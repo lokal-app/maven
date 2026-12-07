@@ -12,8 +12,11 @@ For every file of a library:
 - it's signed by a key in keys/, and the signature is good;
 - every checksum beside it matches.
 
-And each library's list of versions (maven-metadata.xml) names exactly the versions that are there. Nothing else may be
-on the branch but the landing page.
+A library's list of versions (maven-metadata.xml) is written here, not signed by the library. It's checked another way:
+it must be, to the letter, the list add_release.py writes for the versions that are there. Only its time may differ.
+
+Nothing else may be on the branch but index.html and .nojekyll, which aren't read: "Deploy" puts main's landing page
+(site/index.html) online, not the branch's.
 """
 from __future__ import annotations
 
@@ -28,7 +31,7 @@ from pathlib import Path
 import add_release
 from add_release import METADATA, ROOT, Refused
 
-# What the branch has besides libraries.
+# What the branch has besides libraries. Neither is put online: "Deploy" replaces the first and removes the second.
 OTHER_FILES = {"index.html", ".nojekyll"}
 
 
@@ -66,15 +69,19 @@ def check_published(published: Path, root: Path = ROOT) -> str:
         finally:
             subprocess.run(["gpgconf", "--homedir", str(home), "--kill", "gpg-agent"], capture_output=True, check=False)
 
-    artifacts = {entry.path.parent.parent: entry.artifact for entry in entries}
-    for folder, artifact in sorted(artifacts.items()):
+    artifacts = {entry.path.parent.parent: entry for entry in entries}
+    for folder, entry in sorted(artifacts.items()):
         listing = published / folder / METADATA
         if not listing.is_file():
             raise Refused(f"{folder} has no {METADATA}.")
-        listed = re.findall(r"<version>([^<]+)</version>", listing.read_text(errors="replace"))
-        there = add_release.published_versions(published / folder, artifact)
-        if listed != there:
-            raise Refused(f"{folder / METADATA} lists {', '.join(listed) or 'nothing'}; the versions there are {', '.join(there)}.")
+        # Compared as text, not parsed: a list that reads differently to Maven than to this check, with a version in
+        # a comment for one, isn't the same text.
+        written = listing.read_bytes()
+        updated = re.search(rb"<lastUpdated>([0-9]{14})</lastUpdated>", written)
+        there = add_release.published_versions(published / folder, entry.artifact)
+        expected = add_release.metadata_text(entry.group, entry.artifact, there, updated.group(1).decode() if updated else "")
+        if written != expected.encode():
+            raise Refused(f"{folder / METADATA} isn't the list of the versions there ({', '.join(there)}) as add_release.py writes it.")
     for relative in metadata:
         if relative.parent not in artifacts:
             raise Refused(f"{relative} isn't in a library's folder.")

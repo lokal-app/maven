@@ -268,11 +268,13 @@ def published_versions(artifact_folder: Path, artifact: str) -> list[str]:
     )
 
 
-def write_metadata(artifact_folder: Path, group: str, artifact: str, now: datetime) -> None:
-    """The list of an artifact's versions (maven-metadata.xml), with its checksums."""
-    versions = published_versions(artifact_folder, artifact)
-    if not versions:
-        return
+def metadata_text(group: str, artifact: str, versions: list[str], updated: str) -> str:
+    """
+    An artifact's list of versions, as maven-metadata.xml has it. `updated` is the time as yyyyMMddHHmmss.
+
+    check_published.py expects every list on the published branch to be exactly this text. A change here has to come
+    with every list there written again, or nothing more is put online.
+    """
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         "<metadata>",
@@ -284,13 +286,21 @@ def write_metadata(artifact_folder: Path, group: str, artifact: str, now: dateti
         "    <versions>",
         *[f"      <version>{version}</version>" for version in versions],
         "    </versions>",
-        f"    <lastUpdated>{now.strftime('%Y%m%d%H%M%S')}</lastUpdated>",
+        f"    <lastUpdated>{updated}</lastUpdated>",
         "  </versioning>",
         "</metadata>",
         "",
     ]
+    return "\n".join(lines)
+
+
+def write_metadata(artifact_folder: Path, group: str, artifact: str, now: datetime) -> None:
+    """The list of an artifact's versions (maven-metadata.xml), with its checksums."""
+    versions = published_versions(artifact_folder, artifact)
+    if not versions:
+        return
     metadata = artifact_folder / METADATA
-    metadata.write_text("\n".join(lines))
+    metadata.write_text(metadata_text(group, artifact, versions, now.strftime("%Y%m%d%H%M%S")))
     write_checksums(metadata)
 
 

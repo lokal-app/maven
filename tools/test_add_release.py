@@ -329,15 +329,41 @@ class CheckPublishedTest(ReleaseTestCase):
         with self.assertRaisesRegex(Refused, "symbolic link"):
             self.check()
 
-    def test_a_version_list_that_hides_or_invents_a_version_is_found(self):
+    def test_a_version_list_that_is_not_the_one_written_here_is_found(self):
         listing = self.runtime / "maven-metadata.xml"
         original = listing.read_text()
-        for changed in (original.replace("      <version>1.1.0</version>\n", ""), original.replace("<version>1.1.0</version>", "<version>1.1.0</version>\n      <version>9.9.9</version>")):
-            with self.subTest(changed=changed.count("<version>")):
+        one = "      <version>1.1.0</version>\n"
+        changes = {
+            "hides a version": original.replace(one, ""),
+            "invents a version": original.replace(one, one + "      <version>9.9.9</version>\n"),
+            # Every version is there for a search of the text, and none for Maven.
+            "has its versions in a comment": original.replace("    <versions>\n", "    <versions>\n<!--\n").replace("    </versions>", "-->\n    </versions>"),
+            "names another latest version": original.replace("<latest>1.1.0</latest>", "<latest>1.0.0</latest>"),
+            "names another artifact": original.replace("<artifactId>core-runtime</artifactId>", "<artifactId>core-settings</artifactId>"),
+            "has more after it": original + "<!-- more -->\n",
+            "has no time": original.replace(original[original.index("    <lastUpdated>"):original.index("  </versioning>")], ""),
+            "isn't XML": "not a list",
+        }
+        self.assertEqual(len(changes), len(set(changes.values())), "each change is a different text")
+        for what, changed in changes.items():
+            with self.subTest(what):
+                self.assertNotEqual(original, changed)
                 listing.write_text(changed)
                 add_release.write_checksums(listing)
-                with self.assertRaisesRegex(Refused, "the versions there are 1.0.0, 1.1.0"):
+                with self.assertRaisesRegex(Refused, r"isn't the list of the versions there \(1.0.0, 1.1.0\)"):
                     self.check()
+
+    def test_a_version_list_written_at_another_time_passes(self):
+        listing = self.runtime / "maven-metadata.xml"
+        original = listing.read_text()
+        start = original.index("<lastUpdated>") + len("<lastUpdated>")
+        listing.write_text(original[:start] + "20300101000000" + original[start + 14:])
+        add_release.write_checksums(listing)
+        self.assertIn("of 2 artifacts", self.check())
+
+    def test_what_the_landing_page_says_is_not_checked_because_it_is_not_served(self):
+        (self.published_folder / "index.html").write_text("anything")
+        self.assertIn("of 2 artifacts", self.check())
 
     def test_a_version_list_changed_without_its_checksums_is_found(self):
         (self.runtime / "maven-metadata.xml.sha256").write_text("0" * 64)
