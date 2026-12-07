@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import add_release
+import check_published
 from add_release import Refused
 
 CORE = "lokal-app/lokal-core-mobile"
@@ -28,7 +29,9 @@ def gpg(home: Path, *arguments: str) -> str:
     return done.stdout
 
 
-class AddReleaseTest(unittest.TestCase):
+class ReleaseTestCase(unittest.TestCase):
+    """Keys, a repository to publish into, and releases to publish. Its subclasses have the tests."""
+
     @classmethod
     def setUpClass(cls):
         # A short path: gpg's agent listens on a socket in its home, and a socket's path has a small limit.
@@ -103,6 +106,9 @@ class AddReleaseTest(unittest.TestCase):
             self.add(*arguments, **named)
         self.assertEqual(before, self.published(), "a refused release must leave the repository as it was")
 
+
+
+class AddReleaseTest(ReleaseTestCase):
     # --- A release that is added -------------------------------------------------------------------------------------
 
     def test_a_signed_release_is_added_with_checksums_and_a_version_list(self):
@@ -233,6 +239,27 @@ class AddReleaseTest(unittest.TestCase):
         zipfile.ZipFile(empty, "w").close()
         self.refused("empty", empty)
 
+    def test_an_archive_as_gradle_makes_it_is_added(self):
+        # Gradle's has an entry for each folder, a checksum of each signature, and its own list of the one version.
+        files = self.core("1.0.0")
+        base = "com/lokalapps/sdk/core/core-runtime"
+        archive = self.release(files, extra={f"{base}/maven-metadata.xml": b"<metadata/>", f"{base}/maven-metadata.xml.sha1": b"0"})
+        with zipfile.ZipFile(archive, "a") as zipped:
+            for folder in ("com/", "com/lokalapps/", "com/lokalapps/sdk/", "com/lokalapps/sdk/core/", f"{base}/", f"{base}/1.0.0/"):
+                zipped.writestr(zipfile.ZipInfo(folder), "")
+            names = zipped.namelist()
+        self.assertIn(f"{base}/1.0.0/core-runtime-1.0.0.jar.asc.sha1", names)
+        self.add(archive)
+        self.assertIn(f"{base}/1.0.0/core-runtime-1.0.0.jar.asc.sha512", self.published())
+
+    def test_the_whole_releases_size_is_what_really_unpacks(self):
+        limit = add_release.MAX_RELEASE_BYTES
+        add_release.MAX_RELEASE_BYTES = 30
+        try:
+            self.refused("unpacks to more than 30 bytes", self.release(self.core("1.0.0")))
+        finally:
+            add_release.MAX_RELEASE_BYTES = limit
+
     def test_a_file_over_the_size_limit_is_refused(self):
         limit = add_release.MAX_FILE_BYTES
         add_release.MAX_FILE_BYTES = 10
@@ -240,6 +267,87 @@ class AddReleaseTest(unittest.TestCase):
             self.refused("the most allowed is 10", self.release(self.core("1.0.0")))
         finally:
             add_release.MAX_FILE_BYTES = limit
+
+
+class CheckPublishedTest(ReleaseTestCase):
+    """What's on the published branch is checked again before it's put online, however it got there."""
+
+    def setUp(self):
+        super().setUp()
+        (self.published_folder / "index.html").write_text("<h1>Lokal's Maven repository</h1>")
+        (self.published_folder / ".nojekyll").write_text("")
+        self.add(self.release({**self.core("1.0.0"), **self.core("1.0.0", "core-settings")}))
+        self.add(self.release(self.core("1.1.0")), version="1.1.0")
+        self.runtime = self.published_folder / "com/lokalapps/sdk/core/core-runtime"
+
+    def check(self) -> str:
+        return check_published.check_published(self.published_folder, root=self.root)
+
+    def test_what_add_release_put_there_passes(self):
+        self.assertIn("of 2 artifacts", self.check())
+
+    def test_an_empty_repository_passes(self):
+        shutil.rmtree(self.published_folder / "com")
+        self.assertIn("of 0 artifacts", self.check())
+
+    def test_a_file_put_there_without_a_signature_is_found(self):
+        (self.runtime / "1.1.0/core-runtime-1.1.0-extra.jar").write_bytes(b"not Lokal's")
+        with self.assertRaisesRegex(Refused, "isn't signed"):
+            self.check()
+
+    def test_a_file_changed_after_it_was_published_is_found(self):
+        jar = self.runtime / "1.0.0/core-runtime-1.0.0.jar"
+        jar.write_bytes(b"something else")
+        with self.assertRaisesRegex(Refused, "doesn't match core-runtime-1.0.0.jar"):
+            self.check()
+        # Also when its checksums are changed to match: the signature is what can't be made again.
+        add_release.write_checksums(jar)
+        with self.assertRaisesRegex(Refused, "isn't a good one from a key in keys/"):
+            self.check()
+
+    def test_a_version_signed_by_someone_else_is_found(self):
+        stranger = self.release(self.core("2.0.0"), signer=self.stranger, checksums=False)
+        with zipfile.ZipFile(stranger) as zipped:
+            zipped.extractall(self.published_folder)
+        with self.assertRaisesRegex(Refused, "isn't a good one from a key in keys/"):
+            self.check()
+
+    def test_a_file_under_a_group_nobody_may_publish_is_found(self):
+        other = self.release(self.core("1.0.0", group="com/example/other"), checksums=False)
+        with zipfile.ZipFile(other) as zipped:
+            zipped.extractall(self.published_folder)
+        with self.assertRaisesRegex(Refused, "nobody in publishers.json may publish"):
+            self.check()
+
+    def test_anything_that_is_not_a_librarys_file_is_found(self):
+        (self.published_folder / "notes.txt").write_text("hello")
+        with self.assertRaisesRegex(Refused, "isn't group/artifact/version/file"):
+            self.check()
+
+    def test_a_symbolic_link_is_found(self):
+        (self.runtime / "1.0.0/core-runtime-1.0.0-link.jar").symlink_to("/etc/passwd")
+        with self.assertRaisesRegex(Refused, "symbolic link"):
+            self.check()
+
+    def test_a_version_list_that_hides_or_invents_a_version_is_found(self):
+        listing = self.runtime / "maven-metadata.xml"
+        original = listing.read_text()
+        for changed in (original.replace("      <version>1.1.0</version>\n", ""), original.replace("<version>1.1.0</version>", "<version>1.1.0</version>\n      <version>9.9.9</version>")):
+            with self.subTest(changed=changed.count("<version>")):
+                listing.write_text(changed)
+                add_release.write_checksums(listing)
+                with self.assertRaisesRegex(Refused, "the versions there are 1.0.0, 1.1.0"):
+                    self.check()
+
+    def test_a_version_list_changed_without_its_checksums_is_found(self):
+        (self.runtime / "maven-metadata.xml.sha256").write_text("0" * 64)
+        with self.assertRaisesRegex(Refused, "maven-metadata.xml.sha256 doesn't match"):
+            self.check()
+
+    def test_a_version_list_where_there_is_no_library_is_found(self):
+        (self.published_folder / "com" / "maven-metadata.xml").write_text("<metadata/>")
+        with self.assertRaisesRegex(Refused, "isn't in a library's folder"):
+            self.check()
 
 
 class VersionOrderTest(unittest.TestCase):

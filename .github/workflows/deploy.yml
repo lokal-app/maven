@@ -2,6 +2,10 @@ name: Deploy
 
 # Puts the `published` branch online with GitHub Pages. "Add a release" runs it after each release; run it by hand to
 # put the repository online again without adding anything.
+#
+# Before anything goes online, tools/check_published.py checks every file on that branch: signed by a trusted key,
+# under a group someone may publish, unchanged. So a file that reached the branch without passing "Add a release" is
+# never served. The `github-pages` environment takes deployments from main only, so the checks that run are main's.
 on:
   workflow_call:
   workflow_dispatch:
@@ -24,12 +28,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Checkout the checks
+        uses: actions/checkout@v7
+
       # The branch as it is now, with the release just added.
       - name: Checkout what's published
         uses: actions/checkout@v7
         with:
           ref: published
           path: published
+
+      - name: Check everything that's published
+        run: python3 tools/check_published.py --published published
 
       - name: Set up Pages
         uses: actions/configure-pages@v6

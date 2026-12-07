@@ -52,12 +52,14 @@ A library doesn't write to this repository. This repository takes a release from
    - Every checksum in the archive matches its file.
 4. The files are copied onto the [`published`](https://github.com/lokal-app/maven/tree/published) branch, with checksums worked out here, each library's list of versions is written again, and that branch is deployed to GitHub Pages.
 
+5. Before each deployment, [tools/check_published.py](tools/check_published.py) checks every file on that branch again: signed by a trusted key, under a listed group, unchanged. A file that got there any other way is found, and nothing goes online until it's removed.
+
 No workflow here uses a secret. What proves a release is Lokal's is its signature.
 
 ## Two branches
 
 - **`main`** has the checks, the list of who may publish and the trusted keys. It changes only through a pull request, and the checks' tests must pass.
-- **`published`** has what's served, and nothing else. The **Add a release** workflow is what writes to it. It can't be deleted or rewritten, so its history is the record of everything published.
+- **`published`** has what's served, and nothing else. The **Add a release** workflow is what writes to it. It can't be deleted or rewritten, so its history is the record of everything published. GitHub can't keep everyone with write access from pushing to it while letting that workflow through, which is why it's checked whole before every deployment. Deployments are taken from `main` only.
 
 ## Adding a library
 

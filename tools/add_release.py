@@ -123,18 +123,18 @@ def read_archive(archive: Path, into: Path) -> list[Entry]:
             seen.add(entry.path)
             if info.file_size > MAX_FILE_BYTES:
                 raise Refused(f"{info.filename!r} is {info.file_size} bytes; the most allowed is {MAX_FILE_BYTES}.")
-            total += info.file_size
-            if total > MAX_RELEASE_BYTES:
-                raise Refused(f"The release is over {MAX_RELEASE_BYTES} bytes.")
             target = into / entry.path
             target.parent.mkdir(parents=True, exist_ok=True)
             with zipped.open(info) as source, open(target, "wb") as out:
-                # Not what the archive says its size is, but what really comes out of it.
+                # Both limits count what really comes out of the archive, not what it says its sizes are.
                 written = 0
                 while chunk := source.read(1024 * 1024):
                     written += len(chunk)
+                    total += len(chunk)
                     if written > MAX_FILE_BYTES:
                         raise Refused(f"{info.filename!r} unpacks to more than {MAX_FILE_BYTES} bytes.")
+                    if total > MAX_RELEASE_BYTES:
+                        raise Refused(f"The release unpacks to more than {MAX_RELEASE_BYTES} bytes.")
                     out.write(chunk)
             entries.append(entry)
     if not entries:
@@ -260,12 +260,17 @@ def write_checksums(file: Path) -> None:
         file.with_name(f"{file.name}.{kind}").write_text(digest(file, kind))
 
 
-def write_metadata(artifact_folder: Path, group: str, artifact: str, now: datetime) -> None:
-    """The list of an artifact's versions, from the version folders that are there."""
-    versions = sorted(
+def published_versions(artifact_folder: Path, artifact: str) -> list[str]:
+    """An artifact's versions, oldest first, from the version folders that are there."""
+    return sorted(
         (child.name for child in artifact_folder.iterdir() if child.is_dir() and any(child.glob(f"{artifact}-{child.name}*"))),
         key=version_key,
     )
+
+
+def write_metadata(artifact_folder: Path, group: str, artifact: str, now: datetime) -> None:
+    """The list of an artifact's versions (maven-metadata.xml), with its checksums."""
+    versions = published_versions(artifact_folder, artifact)
     if not versions:
         return
     lines = [
