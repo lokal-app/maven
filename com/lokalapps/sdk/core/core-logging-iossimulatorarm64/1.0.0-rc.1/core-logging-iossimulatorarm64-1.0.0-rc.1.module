@@ -1,0 +1,111 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-logging/1.0.0-rc.1/core-logging-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-logging",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-logging-iosSimulatorArm64Main-1.0.0-rc.1.klib",
+          "url": "core-logging-iossimulatorarm64-1.0.0-rc.1.klib",
+          "size": 30902,
+          "sha512": "38266a28be6e32374c13d298cc97cbad7e1237af7279c8e74cd7c1f2132f44d76697edd36590db03e7cd907d2d2762dbf7d47b4d27f4283d138d610c985f62cc",
+          "sha256": "bff9dc447536e19122e1f5d861584a9388c5f7d1dc6df52ad6d664d863f2d262",
+          "sha1": "d6bc3f495b4dfd99c4fed303f0a0ec8e21584976",
+          "md5": "91cfd821121bd8b775d256609515f596"
+        },
+        {
+          "name": "core-logging-iosSimulatorArm64Cinterop-oslogMain-1.0.0-rc.1.klib",
+          "url": "core-logging-iossimulatorarm64-1.0.0-rc.1-cinterop-oslog.klib",
+          "size": 8050,
+          "sha512": "13f8403be9980de3ba545d435e4387b67497f98b7f477bae4cdf06b7dcd13e69f5def5e161d2e3750eafb6e840032b65be2df561573b96411b5a667c2bec934b",
+          "sha256": "281ba604cfb905be3a529601e5c3cefa886d948dddc10ba0fe85c74b49fc610c",
+          "sha1": "7c68ad53972a7cb147db538c4347b581d97ff892",
+          "md5": "a7f62abd44221e4ca6c42fd0e6f11041"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-logging-iossimulatorarm64-1.0.0-rc.1-sources.jar",
+          "url": "core-logging-iossimulatorarm64-1.0.0-rc.1-sources.jar",
+          "size": 9087,
+          "sha512": "8970e6165287ca7150a89af1926507824ddd686cecd4acf6e42502c594cc738830145b682466502b36abd6aa98c925a668e2f2ad907d4de05e8d3f93d45f2fda",
+          "sha256": "29cd5b71e301ad1c26f61b41eeb530e3742eaed578ebadeb6af1d58762886c2e",
+          "sha1": "510634b634c8c668e187bbcf02f5976011f0cb3d",
+          "md5": "0927ad28ee7147a100e1a3c0c9dd2e5a"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-logging-iossimulatorarm64-1.0.0-rc.1-metadata.jar",
+          "url": "core-logging-iossimulatorarm64-1.0.0-rc.1-metadata.jar",
+          "size": 21885,
+          "sha512": "97e5bea04fd1e2774fe85375819f2653812ffb3d971b8c9332abfcdb0c0cd1b1090c363a9e55944ff996bd0959d0ef24ae00ffc1de142d6c7ab5a720db3b08de",
+          "sha256": "00f203c4fc9b0dbcb3a80081eb3e0f828b345629f53d901e2e6085a2cc20dfe1",
+          "sha1": "65fdd527f3c17f6521fc88c7392466a09bca15f8",
+          "md5": "6f97dffbeaeed8edeece71e073c15043"
+        }
+      ]
+    }
+  ]
+}
