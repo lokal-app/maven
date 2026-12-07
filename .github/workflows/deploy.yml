@@ -3,10 +3,11 @@ name: Deploy
 # Puts the `published` branch online with GitHub Pages. "Add a release" runs it after each release; run it by hand to
 # put the repository online again without adding anything.
 #
-# Before anything goes online, tools/check_published.py checks every file on that branch: signed by a trusted key,
-# under a group someone may publish, unchanged. So a file that reached the branch without passing "Add a release" is
-# never served. A library's list of versions isn't signed; it must be exactly the list "Add a release" writes for the
-# versions there. The landing page that goes online is main's (site/index.html), whatever the branch has.
+# Before anything goes online, tools/check_published.py checks that branch, however its files got there:
+# - Every file of a library must be signed by a trusted key, under a group someone may publish, and unchanged. A file
+#   pushed to the branch without "Add a release" is served only if it passes all of that, as it would have there.
+# - A library's list of versions isn't signed; it must be exactly the list "Add a release" writes for the versions there.
+# - The landing page that goes online is main's (site/index.html), whatever the branch has.
 # The `github-pages` environment takes deployments from main only, so the checks that run are main's.
 on:
   workflow_call:
