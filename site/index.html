@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokal's Maven repository</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; background: #fff; }
+  pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; border-radius: 6px; }
+  code { font: 14px/1.4 ui-monospace, monospace; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #161616; } pre { background: #242424; } a { color: #8ab4f8; } }
+</style>
+</head>
+<body>
+<h1>Lokal's Maven repository</h1>
+<p>Lokal's open-source libraries for Android and iOS are published here. Build tools read this address; there is nothing to browse.</p>
+<p>In a Gradle project, add it where the project lists its repositories, in <code>settings.gradle.kts</code>:</p>
+<pre><code>maven("https://lokal-app.github.io/maven") {
+    content { includeGroupByRegex("com\\.lokalapps(\\..*)?") }
+}</code></pre>
+<p>What is published, and how a release gets here: <a href="https://github.com/lokal-app/maven">github.com/lokal-app/maven</a>.</p>
+</body>
+</html>

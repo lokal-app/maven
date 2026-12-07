@@ -51,13 +51,17 @@ A library doesn't write to this repository. This repository takes a release from
    - Every file is signed by a key in [keys/](keys/), and the signature is good.
    - Every checksum in the archive matches its file.
 4. The files are copied onto the [`published`](https://github.com/lokal-app/maven/tree/published) branch, with checksums worked out here, each library's list of versions is written again, and that branch is deployed to GitHub Pages.
+5. Before each deployment, [tools/check_published.py](tools/check_published.py) checks that branch again, whole. Nothing goes online until a file that fails is removed.
+   - Every file of a library: signed by a trusted key, under a listed group, unchanged.
+   - Each library's list of versions (`maven-metadata.xml`): it's written here, so it has no signature. It must be exactly the list this repository writes for the versions that are there.
+   - The landing page isn't taken from that branch. What goes online is [site/index.html](site/index.html) from `main`.
 
 No workflow here uses a secret. What proves a release is Lokal's is its signature.
 
 ## Two branches
 
-- **`main`** has the checks, the list of who may publish and the trusted keys. It changes only through a pull request, and the checks' tests must pass.
-- **`published`** has what's served, and nothing else. The **Add a release** workflow is what writes to it. It can't be deleted or rewritten, so its history is the record of everything published.
+- **`main`** has the checks, the list of who may publish, the trusted keys and the landing page. It changes only through a pull request, and the checks' tests must pass.
+- **`published`** has what's served, and nothing else. The **Add a release** workflow is what writes to it. It can't be deleted or rewritten, so its history is the record of everything published. GitHub can't keep everyone with write access from pushing to it while letting that workflow through, which is why it's checked whole before every deployment. Deployments are taken from `main` only.
 
 ## Adding a library
 

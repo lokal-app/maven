@@ -42,7 +42,10 @@ jobs:
     steps:
       - name: Checkout the checks
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
+      # This checkout keeps the job's token: the commit below is pushed with it.
       - name: Checkout what's published
         uses: actions/checkout@v7
         with:
