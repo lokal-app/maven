@@ -1,0 +1,240 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-permissions-microphone",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-permissions-microphone-metadata-1.0.0-rc.1.jar",
+          "url": "core-permissions-microphone-1.0.0-rc.1.jar",
+          "size": 2540,
+          "sha512": "40288796991c839788eb032e9cba38b6b1819bd203d2d2c50f6d1e6187dc5dea0e83d0d32639f8d35be238285832b659307d89014f455bb729f2277c2c533b74",
+          "sha256": "d56d51421bdb79bb2e382a91246c27f8e5288ed2e6d98193cf61cd2468605a6f",
+          "sha1": "c6b8d29f74b70df9617ba497fda67634dab4bcbe",
+          "md5": "6de06102b29bb54dfeb58560de0dc9f2"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "core-permissions-microphone-kotlin-1.0.0-rc.1-sources.jar",
+          "url": "core-permissions-microphone-1.0.0-rc.1-sources.jar",
+          "size": 4048,
+          "sha512": "3c0acbb8d8c417b3ae1b0d060c5727721ee4544418024baa0bc7bd6a2c999dbdb37a9563e12fd39201c705cfb1d91861093813a3e3c35bfc4e5d6c704caededa",
+          "sha256": "05610158513ca48586c188a297c7060c232879fcf7029409e99a02e618909909",
+          "sha1": "93fa7a3ca2ad7db43b8f88a46e9243056532b144",
+          "md5": "79e45d48a5bc04737a340e47ed533943"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-android/1.0.0-rc.1/core-permissions-microphone-android-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-android",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-android/1.0.0-rc.1/core-permissions-microphone-android-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-android",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-android/1.0.0-rc.1/core-permissions-microphone-android-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-android",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-iosarm64/1.0.0-rc.1/core-permissions-microphone-iosarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-iosarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-iosarm64/1.0.0-rc.1/core-permissions-microphone-iosarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-iosarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-iosarm64/1.0.0-rc.1/core-permissions-microphone-iosarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-iosarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-iossimulatorarm64/1.0.0-rc.1/core-permissions-microphone-iossimulatorarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-iossimulatorarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-iossimulatorarm64/1.0.0-rc.1/core-permissions-microphone-iossimulatorarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-iossimulatorarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-permissions-microphone-iossimulatorarm64/1.0.0-rc.1/core-permissions-microphone-iossimulatorarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-permissions-microphone-iossimulatorarm64",
+        "version": "1.0.0-rc.1"
+      }
+    }
+  ]
+}

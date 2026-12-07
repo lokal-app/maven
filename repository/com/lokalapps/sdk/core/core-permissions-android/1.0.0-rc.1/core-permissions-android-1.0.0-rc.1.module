@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-permissions/1.0.0-rc.1/core-permissions-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-permissions",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-permissions.aar",
+          "url": "core-permissions-android-1.0.0-rc.1.aar",
+          "size": 87070,
+          "sha512": "7f066f29834c6b989b37fddda575941fddf0d43f07bdc3c316db2b1bb6fb3d136bded0ba86c7d2e275b4fdf5aee419c163f7e6b36b5e2f9e9a9476bb0ff9491d",
+          "sha256": "4a2b4d3e465dba0441e4d20864fffb39f628dbe2474a3be91267cb2393a727ec",
+          "sha1": "71de0bbf8ce1e03cde80c8bc69555f708ceac784",
+          "md5": "df6ad494321574046a742cf6f114dd82"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-permissions.aar",
+          "url": "core-permissions-android-1.0.0-rc.1.aar",
+          "size": 87070,
+          "sha512": "7f066f29834c6b989b37fddda575941fddf0d43f07bdc3c316db2b1bb6fb3d136bded0ba86c7d2e275b4fdf5aee419c163f7e6b36b5e2f9e9a9476bb0ff9491d",
+          "sha256": "4a2b4d3e465dba0441e4d20864fffb39f628dbe2474a3be91267cb2393a727ec",
+          "sha1": "71de0bbf8ce1e03cde80c8bc69555f708ceac784",
+          "md5": "df6ad494321574046a742cf6f114dd82"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-permissions-android-1.0.0-rc.1-sources.jar",
+          "url": "core-permissions-android-1.0.0-rc.1-sources.jar",
+          "size": 20234,
+          "sha512": "ff4501382e2102015e049a95585a53eef273dbae709ff9feab2fea610e728a5b21ec2d3015016cf2681cc5f7887f3f1605cfbbe7fd502e41a08ff57f7dd87280",
+          "sha256": "f181e15356725a83eeb42500eb2eff12742d0de0a3e0daf86fe657bc103fde22",
+          "sha1": "fc4990ddb8de3f793dd6e84436bbdd78966b9f80",
+          "md5": "99289193c266378ef0a953a16bb76ef1"
+        }
+      ]
+    }
+  ]
+}

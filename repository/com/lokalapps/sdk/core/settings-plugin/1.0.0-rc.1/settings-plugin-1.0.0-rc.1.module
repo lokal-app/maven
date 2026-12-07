@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "settings-plugin",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "settings-spi",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-plugin-1.0.0-rc.1.jar",
+          "url": "settings-plugin-1.0.0-rc.1.jar",
+          "size": 7577,
+          "sha512": "35e0db82379e89d324b8a18ed06a0633f420ca64f85a7c1479dc900292fd177b90dbb44f1d2323157b6544c2c1bf777980a3b58d50e65b298d6499d37cb479ee",
+          "sha256": "31f65b101cdca205ab40aa829d83b9632327364d4e14d6900a4bf32fd8861144",
+          "sha1": "424c8e5dc9e97c4e188d198cd35187e3ed807c30",
+          "md5": "1ec580bbbfbac0f279c6a54d56a23a7f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "usage-check",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "settings-spi",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-plugin-1.0.0-rc.1.jar",
+          "url": "settings-plugin-1.0.0-rc.1.jar",
+          "size": 7577,
+          "sha512": "35e0db82379e89d324b8a18ed06a0633f420ca64f85a7c1479dc900292fd177b90dbb44f1d2323157b6544c2c1bf777980a3b58d50e65b298d6499d37cb479ee",
+          "sha256": "31f65b101cdca205ab40aa829d83b9632327364d4e14d6900a4bf32fd8861144",
+          "sha1": "424c8e5dc9e97c4e188d198cd35187e3ed807c30",
+          "md5": "1ec580bbbfbac0f279c6a54d56a23a7f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "settings-plugin-1.0.0-rc.1-sources.jar",
+          "url": "settings-plugin-1.0.0-rc.1-sources.jar",
+          "size": 2447,
+          "sha512": "b9b722b248ca9eac0871c493c0f721ed0502d2709f89194389e7a3d1783856b6c8f7d4d6c3f1d2a25b01b785062b67e93128e72e8211f80684c65e1391d6f8e8",
+          "sha256": "19220c69eccab0478e0d39aae5bf835559387b6814cc90bf1d2547ee6bbdfdff",
+          "sha1": "9be762c201fcb6d6c446b342e78a1433887407a9",
+          "md5": "d775dca4bf77f72aea9f3b7b6c2fe59a"
+        }
+      ]
+    }
+  ]
+}

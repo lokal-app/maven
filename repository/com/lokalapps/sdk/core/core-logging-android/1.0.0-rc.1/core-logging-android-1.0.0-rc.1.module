@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-logging/1.0.0-rc.1/core-logging-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-logging",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-logging.aar",
+          "url": "core-logging-android-1.0.0-rc.1.aar",
+          "size": 24899,
+          "sha512": "c0db62db92f9f9a89ffaf9092d3a2d79ecd0b93972811b6f3429bd316712a103bfc826632d34248a7de2b9d7cfe74d8cb7af3890f5fbe9dae1f313b3ee5c61c9",
+          "sha256": "299b6530ccca43decc405cb45100f7bd81d5bc3aa0fc9f4c749acb74c1b5dba0",
+          "sha1": "82c0eddb595739cb8ff88a3e0bc6fd198ad6e253",
+          "md5": "0d57ac1d8dac42b43713e759a8abf44c"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-logging.aar",
+          "url": "core-logging-android-1.0.0-rc.1.aar",
+          "size": 24899,
+          "sha512": "c0db62db92f9f9a89ffaf9092d3a2d79ecd0b93972811b6f3429bd316712a103bfc826632d34248a7de2b9d7cfe74d8cb7af3890f5fbe9dae1f313b3ee5c61c9",
+          "sha256": "299b6530ccca43decc405cb45100f7bd81d5bc3aa0fc9f4c749acb74c1b5dba0",
+          "sha1": "82c0eddb595739cb8ff88a3e0bc6fd198ad6e253",
+          "md5": "0d57ac1d8dac42b43713e759a8abf44c"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-logging-android-1.0.0-rc.1-sources.jar",
+          "url": "core-logging-android-1.0.0-rc.1-sources.jar",
+          "size": 8797,
+          "sha512": "a66e1412d0c84ec9a32fd4d979535cc363203ccb4b68b25fbb2c0ea9add86faf68b83c978be71384179f00af2afc42e7b5aa3747fec8773d48bc33a6ccbbea96",
+          "sha256": "18d6ca584e9db9f36fab7b47094abd8865b9678d272d35b82ea47db6e025464c",
+          "sha1": "e58c3c3921ce9e8e4234d75846558110b7bbbf40",
+          "md5": "b4f9f6e6a920406bb322da5c9a1fdfae"
+        }
+      ]
+    }
+  ]
+}
