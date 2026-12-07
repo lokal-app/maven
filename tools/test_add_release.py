@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -380,6 +381,18 @@ class VersionOrderTest(unittest.TestCase):
     def test_versions_sort_as_releases_go(self):
         ordered = ["0.9.0", "1.0.0-alpha.2", "1.0.0-alpha.10", "1.0.0-beta.1", "1.0.0-rc.1", "1.0.0-rc.2", "1.0.0", "1.0.1", "1.2.0", "1.10.0", "2.0.0"]
         self.assertEqual(ordered, sorted(reversed(ordered), key=add_release.version_key))
+
+    def test_versions_that_order_the_same_are_listed_by_name_however_the_folder_lists_them(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            versions = ["1.0.0-rc-1", "1.0.0-rc.1"]  # Not two that differ by case: some disks keep only one of those.
+            self.assertEqual(1, len({add_release.version_key(version) for version in versions}))
+            for version in versions:
+                folder = Path(scratch) / version
+                folder.mkdir()
+                (folder / f"core-{version}.pom").write_text("")
+            for listed in (versions, list(reversed(versions))):
+                with mock.patch.object(Path, "iterdir", lambda self, listed=listed: iter([self / name for name in listed])):
+                    self.assertEqual(versions, add_release.published_versions(Path(scratch), "core"))
 
 
 if __name__ == "__main__":

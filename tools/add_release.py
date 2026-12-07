@@ -261,10 +261,13 @@ def write_checksums(file: Path) -> None:
 
 
 def published_versions(artifact_folder: Path, artifact: str) -> list[str]:
-    """An artifact's versions, oldest first, from the version folders that are there."""
+    """
+    An artifact's versions, oldest first, from the version folders that are there. Two that order the same, as
+    1.0.0-rc.1 and 1.0.0-rc-1 do, go by their names: the order never depends on how the folder happens to be listed.
+    """
     return sorted(
         (child.name for child in artifact_folder.iterdir() if child.is_dir() and any(child.glob(f"{artifact}-{child.name}*"))),
-        key=version_key,
+        key=lambda version: (version_key(version), version),
     )
 
 
