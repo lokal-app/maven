@@ -1,0 +1,23 @@
+name: CI
+
+# The tests of the checks every release must pass.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'repository/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Test
+        run: python3 -m unittest discover -s tools -v

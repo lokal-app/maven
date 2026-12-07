@@ -1,0 +1,252 @@
+"""Tests of add_release.py, with releases made here and signed by keys made here.
+
+    python3 -m unittest discover -s tools -v
+"""
+import hashlib
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+import add_release
+from add_release import Refused
+
+CORE = "lokal-app/lokal-core-mobile"
+CALLING = "lokal-app/lokal-calling-mobile"
+NOW = datetime(2026, 12, 7, 10, 30, 0, tzinfo=timezone.utc)
+
+
+def gpg(home: Path, *arguments: str) -> str:
+    done = subprocess.run(["gpg", "--homedir", str(home), "--batch", "--no-tty", "--pinentry-mode", "loopback",
+                           "--passphrase", "", *arguments], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise AssertionError(done.stderr)
+    return done.stdout
+
+
+class AddReleaseTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # A short path: gpg's agent listens on a socket in its home, and a socket's path has a small limit.
+        cls.scratch = Path(tempfile.mkdtemp(prefix="mvn"))
+        cls.lokal = cls.make_key("lokal", "Lokal Test <lokal@example.invalid>")
+        cls.stranger = cls.make_key("stranger", "Stranger <stranger@example.invalid>")
+
+    @classmethod
+    def tearDownClass(cls):
+        for home in (cls.lokal, cls.stranger):
+            subprocess.run(["gpgconf", "--homedir", str(home), "--kill", "gpg-agent"], capture_output=True)
+        shutil.rmtree(cls.scratch, ignore_errors=True)
+
+    @classmethod
+    def make_key(cls, name: str, user: str) -> Path:
+        home = cls.scratch / name
+        home.mkdir(mode=0o700)
+        gpg(home, "--quick-generate-key", user, "ed25519", "sign", "never")
+        return home
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="repo", dir=self.scratch))
+        (self.root / "repository").mkdir()
+        (self.root / "keys").mkdir()
+        (self.root / "keys" / "lokal.asc").write_text(gpg(self.lokal, "--armor", "--export"))
+        (self.root / "publishers.json").write_text(json.dumps({
+            CORE: ["com.lokalapps.sdk.core"],
+            CALLING: ["com.lokalapps.sdk.calling"],
+        }))
+
+    # --- Making releases ---------------------------------------------------------------------------------------------
+
+    def release(self, files: dict, signer: Path = None, unsigned=(), checksums=True, extra: dict = None) -> Path:
+        """A zip of `files` (path -> bytes), each signed and with checksums as Gradle writes them."""
+        signer = signer or self.lokal
+        folder = Path(tempfile.mkdtemp(prefix="rel", dir=self.scratch))
+        written = {}
+        for path, content in files.items():
+            file = folder / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(content)
+            written[path] = content
+            if path not in unsigned:
+                gpg(signer, "--armor", "--detach-sign", "--output", str(file) + ".asc", str(file))
+                written[path + ".asc"] = Path(str(file) + ".asc").read_bytes()
+        if checksums:
+            for path, content in list(written.items()):
+                written[path + ".sha1"] = hashlib.sha1(content).hexdigest().encode()
+                written[path + ".sha256"] = hashlib.sha256(content).hexdigest().encode()
+        written.update(extra or {})
+        archive = folder / "maven-repository.zip"
+        with zipfile.ZipFile(archive, "w") as zipped:
+            for path, content in written.items():
+                zipped.writestr(path, content)
+        return archive
+
+    @staticmethod
+    def core(version: str, artifact: str = "core-runtime", group: str = "com/lokalapps/sdk/core") -> dict:
+        base = f"{group}/{artifact}/{version}/{artifact}-{version}"
+        return {f"{base}.jar": f"jar of {artifact} {version}".encode(), f"{base}.pom": f"<project>{artifact} {version}</project>".encode()}
+
+    def add(self, archive: Path, repository: str = CORE, tag: str = None, version: str = "1.0.0") -> str:
+        return add_release.add_release(repository, tag or f"core-v{version}", archive, root=self.root, now=NOW)
+
+    def published(self) -> list:
+        root = self.root / "repository"
+        return sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
+
+    def refused(self, pattern: str, *arguments, **named):
+        before = self.published()
+        with self.assertRaisesRegex(Refused, pattern):
+            self.add(*arguments, **named)
+        self.assertEqual(before, self.published(), "a refused release must leave the repository as it was")
+
+    # --- A release that is added -------------------------------------------------------------------------------------
+
+    def test_a_signed_release_is_added_with_checksums_and_a_version_list(self):
+        message = self.add(self.release(self.core("1.0.0")))
+        self.assertIn("Added 1.0.0 of 1 artifacts", message)
+        folder = self.root / "repository/com/lokalapps/sdk/core/core-runtime"
+        jar = folder / "1.0.0/core-runtime-1.0.0.jar"
+        self.assertEqual(b"jar of core-runtime 1.0.0", jar.read_bytes())
+        self.assertTrue((folder / "1.0.0/core-runtime-1.0.0.jar.asc").is_file())
+        for kind, hasher in add_release.CHECKSUMS.items():
+            self.assertEqual(hasher(jar.read_bytes()).hexdigest(), (folder / f"1.0.0/core-runtime-1.0.0.jar.{kind}").read_text())
+        metadata = (folder / "maven-metadata.xml").read_text()
+        self.assertIn("<groupId>com.lokalapps.sdk.core</groupId>", metadata)
+        self.assertIn("<artifactId>core-runtime</artifactId>", metadata)
+        self.assertIn("<release>1.0.0</release>", metadata)
+        self.assertIn("<lastUpdated>20261207103000</lastUpdated>", metadata)
+        self.assertEqual(hashlib.sha1(metadata.encode()).hexdigest(), (folder / "maven-metadata.xml.sha1").read_text())
+
+    def test_later_releases_join_the_version_list_in_release_order(self):
+        for version in ("1.0.0-rc.1", "1.0.0", "1.0.0-rc.2", "1.10.0", "1.2.0"):
+            self.add(self.release(self.core(version)), version=version)
+        metadata = (self.root / "repository/com/lokalapps/sdk/core/core-runtime/maven-metadata.xml").read_text()
+        versions = [line.strip()[9:-10] for line in metadata.splitlines() if line.strip().startswith("<version>")]
+        self.assertEqual(["1.0.0-rc.1", "1.0.0-rc.2", "1.0.0", "1.2.0", "1.10.0"], versions)
+        self.assertIn("<latest>1.10.0</latest>", metadata)
+
+    def test_a_plugin_marker_under_a_sub_group_is_the_librarys_own(self):
+        marker = self.core("1.0.0", "com.lokalapps.sdk.core.producer.gradle.plugin", "com/lokalapps/sdk/core/producer")
+        self.add(self.release({**self.core("1.0.0"), **marker}))
+        self.assertTrue((self.root / "repository/com/lokalapps/sdk/core/producer/com.lokalapps.sdk.core.producer.gradle.plugin/maven-metadata.xml").is_file())
+
+    def test_the_archives_own_version_list_is_left_out(self):
+        extra = {"com/lokalapps/sdk/core/core-runtime/maven-metadata.xml": b"<metadata>only this one</metadata>"}
+        self.add(self.release(self.core("1.0.0"), extra=extra))
+        self.assertNotIn("only this one", (self.root / "repository/com/lokalapps/sdk/core/core-runtime/maven-metadata.xml").read_text())
+
+    def test_a_release_without_checksums_is_added_and_gets_them(self):
+        self.add(self.release(self.core("1.0.0"), checksums=False))
+        self.assertIn("com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0.pom.sha512", self.published())
+
+    def test_other_forms_of_tag_name_the_same_version(self):
+        self.add(self.release(self.core("1.0.0")), tag="v1.0.0")
+        self.add(self.release(self.core("1.0.1")), tag="1.0.1")
+
+    # --- Who may publish what ----------------------------------------------------------------------------------------
+
+    def test_a_repository_that_is_not_approved_is_refused(self):
+        self.refused("isn't in publishers.json", self.release(self.core("1.0.0")), repository="someone/else")
+
+    def test_a_library_cannot_publish_under_anothers_group(self):
+        self.refused("may publish under com.lokalapps.sdk.calling", self.release(self.core("1.0.0")), repository=CALLING)
+
+    def test_a_group_that_only_starts_like_the_librarys_is_not_its_own(self):
+        files = self.core("1.0.0", group="com/lokalapps/sdk/corextra")
+        self.refused("not com.lokalapps.sdk.corextra", self.release(files))
+
+    # --- Versions ----------------------------------------------------------------------------------------------------
+
+    def test_a_version_that_is_published_cannot_be_published_again(self):
+        self.add(self.release(self.core("1.0.0")))
+        self.refused("is published already", self.release({**self.core("1.0.0"), **self.core("1.0.0", "core-settings")}))
+
+    def test_one_release_is_one_version(self):
+        self.refused("one version", self.release({**self.core("1.0.0"), **self.core("1.0.1", "core-settings")}))
+
+    def test_the_tag_must_name_the_version(self):
+        self.refused("doesn't name version 1.0.0", self.release(self.core("1.0.0")), tag="core-v1.0.1")
+        self.refused("doesn't name version 1.0.0", self.release(self.core("1.0.0")), tag="core-v11.0.0")
+
+    def test_a_snapshot_is_refused(self):
+        self.refused("snapshot", self.release(self.core("1.0.0-SNAPSHOT")), version="1.0.0-SNAPSHOT")
+
+    # --- Signatures and checksums ------------------------------------------------------------------------------------
+
+    def test_an_unsigned_file_is_refused(self):
+        files = self.core("1.0.0")
+        self.refused("isn't signed", self.release(files, unsigned=[next(iter(files))]))
+
+    def test_a_file_signed_by_a_key_that_is_not_lokals_is_refused(self):
+        self.refused("isn't a good one from a key in keys/", self.release(self.core("1.0.0"), signer=self.stranger))
+
+    def test_a_file_changed_after_it_was_signed_is_refused(self):
+        archive = self.release(self.core("1.0.0"), checksums=False)
+        changed = archive.with_name("changed.zip")
+        with zipfile.ZipFile(archive) as source, zipfile.ZipFile(changed, "w") as out:
+            for info in source.infolist():
+                content = source.read(info)
+                out.writestr(info.filename, b"something else" if info.filename.endswith(".jar") else content)
+        self.refused("isn't a good one", changed)
+
+    def test_a_checksum_that_does_not_match_is_refused(self):
+        path = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0.jar.md5"
+        self.refused("doesn't match core-runtime-1.0.0.jar", self.release(self.core("1.0.0"), extra={path: b"0" * 32}))
+
+    def test_a_signature_or_checksum_of_nothing_is_refused(self):
+        base = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0"
+        self.refused("signature of a file that isn't in the archive", self.release(self.core("1.0.0"), extra={base + "-extra.jar.asc": b"x"}))
+        self.refused("checksum of a file that isn't in the archive", self.release(self.core("1.0.0"), extra={base + "-extra.jar.sha1": b"x"}))
+
+    def test_with_no_keys_nothing_is_added(self):
+        (self.root / "keys" / "lokal.asc").unlink()
+        self.refused("No public keys", self.release(self.core("1.0.0")))
+
+    # --- Archives that aren't a release -------------------------------------------------------------------------------
+
+    def test_paths_that_leave_the_repository_are_refused(self):
+        for path in ("../outside.jar", "/etc/passwd", "com/lokalapps/sdk/core/../../x/1.0.0/x-1.0.0.jar", "com\\lokalapps\\x"):
+            with self.subTest(path=path):
+                self.refused("isn't|plain name", self.release(self.core("1.0.0"), extra={path: b"x"}))
+
+    def test_a_file_that_is_not_named_for_its_artifact_and_version_is_refused(self):
+        path = "com/lokalapps/sdk/core/core-runtime/1.0.0/other-1.0.0.jar"
+        self.refused("must be named core-runtime-1.0.0", self.release(self.core("1.0.0"), extra={path: b"x"}))
+
+    def test_a_symbolic_link_is_refused(self):
+        archive = self.release(self.core("1.0.0"))
+        link = zipfile.ZipInfo("com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0-link.jar")
+        link.external_attr = 0o120777 << 16
+        with zipfile.ZipFile(archive, "a") as zipped:
+            zipped.writestr(link, "/etc/passwd")
+        self.refused("isn't an ordinary file", archive)
+
+    def test_something_that_is_not_a_zip_or_is_empty_is_refused(self):
+        not_a_zip = self.scratch / "not-a-zip.zip"
+        not_a_zip.write_text("hello")
+        self.refused("isn't a zip file", not_a_zip)
+        empty = self.scratch / "empty.zip"
+        zipfile.ZipFile(empty, "w").close()
+        self.refused("empty", empty)
+
+    def test_a_file_over_the_size_limit_is_refused(self):
+        limit = add_release.MAX_FILE_BYTES
+        add_release.MAX_FILE_BYTES = 10
+        try:
+            self.refused("the most allowed is 10", self.release(self.core("1.0.0")))
+        finally:
+            add_release.MAX_FILE_BYTES = limit
+
+
+class VersionOrderTest(unittest.TestCase):
+    def test_versions_sort_as_releases_go(self):
+        ordered = ["0.9.0", "1.0.0-alpha.2", "1.0.0-alpha.10", "1.0.0-beta.1", "1.0.0-rc.1", "1.0.0-rc.2", "1.0.0", "1.0.1", "1.2.0", "1.10.0", "2.0.0"]
+        self.assertEqual(ordered, sorted(reversed(ordered), key=add_release.version_key))
+
+
+if __name__ == "__main__":
+    unittest.main()

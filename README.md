@@ -1,0 +1,77 @@
+# Lokal's Maven repository
+
+Lokal's open-source libraries for Android and iOS are published here, and served with GitHub Pages at:
+
+```
+https://lokal-app.github.io/maven
+```
+
+## Using it
+
+In a Gradle project, add the repository where the project lists its repositories. Libraries and Gradle plugins are both here, so a project that uses Lokal's plugins lists it twice in `settings.gradle.kts`:
+
+```kotlin
+pluginManagement {
+    repositories {
+        maven("https://lokal-app.github.io/maven") { content { includeGroupByRegex("com\\.lokalapps(\\..*)?") } }
+        google()
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        maven("https://lokal-app.github.io/maven") { content { includeGroupByRegex("com\\.lokalapps(\\..*)?") } }
+        google()
+        mavenCentral()
+    }
+}
+```
+
+The `content` filter asks this repository for Lokal's libraries only, which keeps a build from asking it for everything else.
+
+## What is published
+
+| Library | Group | Source |
+|---|---|---|
+| Lokal Core | `com.lokalapps.sdk.core` | [lokal-app/lokal-core-mobile](https://github.com/lokal-app/lokal-core-mobile) |
+
+A published version never changes and is never removed.
+
+## How a release gets here
+
+A library doesn't write to this repository. This repository takes a release from the library, after checking it:
+
+1. The library's own workflow builds the release as a Maven repository of that one version, signs every file, and attaches it to the release on GitHub as `maven-repository.zip`.
+2. The **Add a release** workflow here is started with the library's repository and the release's tag. It downloads that archive, which is public.
+3. [tools/add_release.py](tools/add_release.py) checks it. Nothing is added unless all of this holds:
+   - The library's repository is in [publishers.json](publishers.json), and every file is under a group listed for it there. One library can't publish under another's name.
+   - The archive holds one version, the one the tag names, and that version isn't published already.
+   - Every file is signed by a key in [keys/](keys/), and the signature is good.
+   - Every checksum in the archive matches its file.
+4. The files are copied into [repository/](repository/), with checksums worked out here, each library's list of versions is written again, and the commit is deployed to GitHub Pages.
+
+No workflow here uses a secret. What proves a release is Lokal's is its signature.
+
+## Adding a library
+
+1. Add its GitHub repository and its group to [publishers.json](publishers.json), and a row to the table above.
+2. If it's signed with a key that isn't in [keys/](keys/), add the public key there as an `.asc` file.
+3. Have its release workflow attach a signed `maven-repository.zip` to each release. Lokal Core's [publish workflow](https://github.com/lokal-app/lokal-core-mobile/blob/main/.github/workflows/publish-core.yml) is the one to copy.
+
+## Adding a release by hand
+
+```bash
+gh workflow run add-release.yml --repo lokal-app/maven -f repository=lokal-app/lokal-core-mobile -f tag=core-v1.0.0
+```
+
+A library's release script normally does this.
+
+## Checking the checks
+
+```bash
+python3 -m unittest discover -s tools -v
+```
+
+The tests make their own releases and their own keys. They need Python 3.9 or later and `gpg`.

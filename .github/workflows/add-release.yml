@@ -1,0 +1,66 @@
+name: Add a release
+
+# Adds one release of a library to this Maven repository, and puts the repository online.
+#
+# Run by hand, or by a library's release script: Actions > this workflow > Run workflow, with the library's GitHub
+# repository and the tag of its release. That release must carry a maven-repository.zip, which the library's own
+# workflow built and signed. tools/add_release.py checks it before anything is added; see the README.
+#
+# Nothing here uses a secret. The archive is public, and the commit is made with this workflow's own permission.
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: The library's GitHub repository, as owner/name
+        required: true
+        type: string
+      tag:
+        description: The tag of the release to add
+        required: true
+        type: string
+
+# One at a time: two releases added at once would each commit over the other.
+concurrency:
+  group: maven-repository
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # Passed as data, never pasted into a command: what's typed into the form is not to be run.
+      LIBRARY: ${{ inputs.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download the release's archive
+        run: gh release download "$TAG" --repo "$LIBRARY" --pattern maven-repository.zip --dir "$RUNNER_TEMP/release"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Check the release and add it
+        run: python3 tools/add_release.py --repository "$LIBRARY" --tag "$TAG" --archive "$RUNNER_TEMP/release/maven-repository.zip"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repository
+          git commit -m "Add $TAG of $LIBRARY"
+          git push
+
+  # The repository as it is after the commit, served by GitHub Pages.
+  deploy:
+    needs: add
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
