@@ -119,14 +119,49 @@ class AddReleaseTest(ReleaseTestCase):
         jar = folder / "1.0.0/core-runtime-1.0.0.jar"
         self.assertEqual(b"jar of core-runtime 1.0.0", jar.read_bytes())
         self.assertTrue((folder / "1.0.0/core-runtime-1.0.0.jar.asc").is_file())
-        for kind, hasher in add_release.CHECKSUMS.items():
-            self.assertEqual(hasher(jar.read_bytes()).hexdigest(), (folder / f"1.0.0/core-runtime-1.0.0.jar.{kind}").read_text())
+        for kind in ("sha1", "sha512"):
+            written = (folder / f"1.0.0/core-runtime-1.0.0.jar.{kind}").read_text()
+            self.assertEqual(add_release.CHECKSUMS[kind](jar.read_bytes()).hexdigest(), written)
         metadata = (folder / "maven-metadata.xml").read_text()
         self.assertIn("<groupId>com.lokalapps.sdk.core</groupId>", metadata)
         self.assertIn("<artifactId>core-runtime</artifactId>", metadata)
         self.assertIn("<release>1.0.0</release>", metadata)
         self.assertIn("<lastUpdated>20261207103000</lastUpdated>", metadata)
         self.assertEqual(hashlib.sha1(metadata.encode()).hexdigest(), (folder / "maven-metadata.xml.sha1").read_text())
+
+    def test_only_the_checksums_that_are_read_are_written_and_none_of_a_signature(self):
+        # The release brings every kind, of every file and every signature; what's kept is worked out here.
+        files = self.core("1.0.0")
+        archive = self.release(files)  # With .sha1 and .sha256 of each file and each signature.
+        with zipfile.ZipFile(archive, "a") as zipped:
+            for path, content in files.items():
+                signature = zipped.read(path + ".asc")
+                zipped.writestr(path + ".md5", hashlib.md5(content).hexdigest())
+                zipped.writestr(path + ".sha512", hashlib.sha512(content).hexdigest())
+                zipped.writestr(path + ".asc.md5", hashlib.md5(signature).hexdigest())
+                zipped.writestr(path + ".asc.sha512", hashlib.sha512(signature).hexdigest())
+            brought = zipped.namelist()
+        jar = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0.jar"
+        for kind in add_release.CHECKSUMS:
+            self.assertIn(f"{jar}.{kind}", brought)
+            self.assertIn(f"{jar}.asc.{kind}", brought)
+        self.add(archive)
+        kinds = lambda start: sorted(name[len(start):] for name in self.published() if name.startswith(start))
+        version = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0"
+        self.assertEqual(["", ".asc", ".sha1", ".sha512"], kinds(version + ".jar"))
+        self.assertEqual(["", ".asc", ".sha1", ".sha512"], kinds(version + ".pom"))
+        self.assertEqual(["", ".sha1", ".sha512"], kinds("com/lokalapps/sdk/core/core-runtime/maven-metadata.xml"))
+
+    def test_a_version_list_written_when_more_kinds_were_kept_loses_the_others(self):
+        self.add(self.release(self.core("1.0.0")))
+        listing = self.published_folder / "com/lokalapps/sdk/core/core-runtime/maven-metadata.xml"
+        for kind in ("md5", "sha256"):
+            listing.with_name(f"maven-metadata.xml.{kind}").write_text(add_release.digest(listing, kind))
+        self.add(self.release(self.core("1.1.0")), version="1.1.0")
+        beside = sorted(file.name for file in listing.parent.iterdir() if file.is_file())
+        self.assertEqual(["maven-metadata.xml", "maven-metadata.xml.sha1", "maven-metadata.xml.sha512"], beside)
+        # What an earlier release has beside its files stays as it was published.
+        self.assertIn("of 1 artifacts", check_published.check_published(self.published_folder, root=self.root))
 
     def test_later_releases_join_the_version_list_in_release_order(self):
         for version in ("1.0.0-rc.1", "1.0.0", "1.0.0-rc.2", "1.10.0", "1.2.0"):
@@ -251,7 +286,8 @@ class AddReleaseTest(ReleaseTestCase):
             names = zipped.namelist()
         self.assertIn(f"{base}/1.0.0/core-runtime-1.0.0.jar.asc.sha1", names)
         self.add(archive)
-        self.assertIn(f"{base}/1.0.0/core-runtime-1.0.0.jar.asc.sha512", self.published())
+        self.assertIn(f"{base}/1.0.0/core-runtime-1.0.0.jar.sha512", self.published())
+        self.assertNotIn(f"{base}/1.0.0/core-runtime-1.0.0.jar.asc.sha1", self.published())
 
     def test_the_whole_releases_size_is_what_really_unpacks(self):
         limit = add_release.MAX_RELEASE_BYTES

@@ -50,7 +50,7 @@ A library doesn't write to this repository. This repository takes a release from
    - The archive holds one version, the one the tag names, and that version isn't published already.
    - Every file is signed by a key in [keys/](keys/), and the signature is good.
    - Every checksum in the archive matches its file.
-4. The files are copied onto the [`published`](https://github.com/lokal-app/maven/tree/published) branch, with checksums worked out here, each library's list of versions is written again, and that branch is deployed to GitHub Pages.
+4. The files are copied onto the [`published`](https://github.com/lokal-app/maven/tree/published) branch, with checksums worked out here (`.sha1`, which Gradle asks for, and `.sha512`; none for signatures), each library's list of versions is written again, and that branch is deployed to GitHub Pages.
 5. Before each deployment, [tools/check_published.py](tools/check_published.py) checks that branch again, whole. Nothing goes online until a file that fails is removed.
    - Every file of a library: signed by a trusted key, under a listed group, unchanged.
    - Each library's list of versions (`maven-metadata.xml`): it's written here, so it has no signature. It must be exactly the list this repository writes for the versions that are there.
