@@ -239,6 +239,19 @@ class AddReleaseTest(ReleaseTestCase):
         path = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0.jar.md5"
         self.refused("doesn't match core-runtime-1.0.0.jar", self.release(self.core("1.0.0"), extra={path: b"0" * 32}))
 
+    def test_a_signature_of_a_checksum_is_refused(self):
+        # Its checksum isn't kept, so the signature would be published with nothing beside it.
+        jar = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0.jar"
+        for kind in add_release.CHECKSUMS:
+            with self.subTest(kind):
+                archive = self.release(self.core("1.0.0"), checksums=False)
+                with zipfile.ZipFile(archive, "a") as zipped:
+                    checksum = add_release.CHECKSUMS[kind](zipped.read(jar)).hexdigest()
+                    zipped.writestr(f"{jar}.{kind}", checksum)
+                    zipped.writestr(f"{jar}.{kind}.asc", "a signature")
+                self.refused("signature of a checksum", archive)
+        self.assertEqual([], self.published())
+
     def test_a_signature_or_checksum_of_nothing_is_refused(self):
         base = "com/lokalapps/sdk/core/core-runtime/1.0.0/core-runtime-1.0.0"
         self.refused("signature of a file that isn't in the archive", self.release(self.core("1.0.0"), extra={base + "-extra.jar.asc": b"x"}))

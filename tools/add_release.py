@@ -232,8 +232,13 @@ def check_signatures(entries: list[Entry], unpacked: Path, home: Path, trusted: 
         if checksum_kind(entry.name):
             continue
         if is_signature(entry.name):
-            if entry.path.with_name(entry.name[: -len(SIGNATURE)]) not in names:
+            signed = entry.name[: -len(SIGNATURE)]
+            if entry.path.with_name(signed) not in names:
                 raise Refused(f"{entry.path} is the signature of a file that isn't in the archive.")
+            # A checksum isn't checked by a signature, and isn't kept: its signature would be left with nothing
+            # beside it, and what's published would no longer pass its own check.
+            if checksum_kind(signed):
+                raise Refused(f"{entry.path} is the signature of a checksum. Checksums aren't signed.")
             continue
         signature = entry.path.with_name(entry.name + SIGNATURE)
         if signature not in names:
