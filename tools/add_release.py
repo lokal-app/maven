@@ -37,7 +37,11 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# The kinds of checksum a release may bring, each of which is checked.
 CHECKSUMS = {"md5": hashlib.md5, "sha1": hashlib.sha1, "sha256": hashlib.sha256, "sha512": hashlib.sha512}
+# The kinds written beside what's published. sha1 is the one Gradle asks for, to see whether a file it has is this
+# one; sha512 is for checking a file by hand. Nothing reads the others, or any checksum of a signature.
+WRITTEN = ("sha1", "sha512")
 SIGNATURE = ".asc"
 METADATA = "maven-metadata.xml"
 
@@ -228,8 +232,13 @@ def check_signatures(entries: list[Entry], unpacked: Path, home: Path, trusted: 
         if checksum_kind(entry.name):
             continue
         if is_signature(entry.name):
-            if entry.path.with_name(entry.name[: -len(SIGNATURE)]) not in names:
+            signed = entry.name[: -len(SIGNATURE)]
+            if entry.path.with_name(signed) not in names:
                 raise Refused(f"{entry.path} is the signature of a file that isn't in the archive.")
+            # A checksum isn't checked by a signature, and isn't kept: its signature would be left with nothing
+            # beside it, and what's published would no longer pass its own check.
+            if checksum_kind(signed):
+                raise Refused(f"{entry.path} is the signature of a checksum. Checksums aren't signed.")
             continue
         signature = entry.path.with_name(entry.name + SIGNATURE)
         if signature not in names:
@@ -256,7 +265,7 @@ def version_key(version: str):
 
 
 def write_checksums(file: Path) -> None:
-    for kind in CHECKSUMS:
+    for kind in WRITTEN:
         file.with_name(f"{file.name}.{kind}").write_text(digest(file, kind))
 
 
@@ -305,6 +314,10 @@ def write_metadata(artifact_folder: Path, group: str, artifact: str, now: dateti
     metadata = artifact_folder / METADATA
     metadata.write_text(metadata_text(group, artifact, versions, now.strftime("%Y%m%d%H%M%S")))
     write_checksums(metadata)
+    # A list written when more kinds were kept has those beside it still, and they'd now be of the list as it was.
+    for kind in CHECKSUMS:
+        if kind not in WRITTEN:
+            metadata.with_name(f"{METADATA}.{kind}").unlink(missing_ok=True)
 
 
 def copy_in(entries: list[Entry], unpacked: Path, repository_root: Path, now: datetime) -> None:
@@ -315,7 +328,8 @@ def copy_in(entries: list[Entry], unpacked: Path, repository_root: Path, now: da
         target = repository_root / entry.path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(unpacked / entry.path, target)
-        write_checksums(target)
+        if not is_signature(entry.name):
+            write_checksums(target)
         artifacts.add((entry.path.parent.parent, entry.group, entry.artifact))
     for folder, group, artifact in sorted(artifacts):
         write_metadata(repository_root / folder, group, artifact, now)
