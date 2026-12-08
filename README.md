@@ -3,7 +3,7 @@
 Lokal's open-source libraries for Android and iOS are published here, and served with GitHub Pages at:
 
 ```
-https://lokal-app.github.io/maven
+https://maven.getlokalapp.com
 ```
 
 ## Using it
@@ -13,7 +13,7 @@ In a Gradle project, add the repository where the project lists its repositories
 ```kotlin
 pluginManagement {
     repositories {
-        maven("https://lokal-app.github.io/maven") { content { includeGroupByRegex("com\\.lokalapps(\\..*)?") } }
+        maven("https://maven.getlokalapp.com")
         google()
         gradlePluginPortal()
         mavenCentral()
@@ -22,14 +22,12 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
-        maven("https://lokal-app.github.io/maven") { content { includeGroupByRegex("com\\.lokalapps(\\..*)?") } }
+        maven("https://maven.getlokalapp.com")
         google()
         mavenCentral()
     }
 }
 ```
-
-The `content` filter asks this repository for Lokal's libraries only, which keeps a build from asking it for everything else.
 
 ## What is published
 
