@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "host-spi",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "host-spi-1.0.0-rc.2.jar",
+          "url": "host-spi-1.0.0-rc.2.jar",
+          "size": 26233,
+          "sha512": "b39d284147a4c0b0afa9519f1156ee0fc8ee35b8b8ad364cf5e69b7ee82c199e8343cf207f54e0ccbf929f72772c00b7c2f4f785dd63963a05c826e25490a65f",
+          "sha256": "df7fa4d6afd0d6596d7826d5f2bc8efc3c3f3b443c838ba7ab67aabb06f21f54",
+          "sha1": "b3b631ec29c495240e00799dfc68e80855cea101",
+          "md5": "1f6259caacb498b5b0adb6c99b9d4833"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-spi-1.0.0-rc.2.jar",
+          "url": "host-spi-1.0.0-rc.2.jar",
+          "size": 26233,
+          "sha512": "b39d284147a4c0b0afa9519f1156ee0fc8ee35b8b8ad364cf5e69b7ee82c199e8343cf207f54e0ccbf929f72772c00b7c2f4f785dd63963a05c826e25490a65f",
+          "sha256": "df7fa4d6afd0d6596d7826d5f2bc8efc3c3f3b443c838ba7ab67aabb06f21f54",
+          "sha1": "b3b631ec29c495240e00799dfc68e80855cea101",
+          "md5": "1f6259caacb498b5b0adb6c99b9d4833"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "host-spi-1.0.0-rc.2-sources.jar",
+          "url": "host-spi-1.0.0-rc.2-sources.jar",
+          "size": 6406,
+          "sha512": "99011bdc771c1580e7390f604237d005f8b9cd233e95ed5f0976d298f5550801a2f49b8673bd471b976d9cc4256fb70d8ae4b95dfacde450cc73b14ab86a70cd",
+          "sha256": "409389654eabc20ac1befa28d0cba653e34d135ffec21bce1caea1e1558a5e8e",
+          "sha1": "f00e2a1c19688d5abe1c0886c80a8febcd7c4e2c",
+          "md5": "f31cc5818ae712262a95b692362c5d31"
+        }
+      ]
+    }
+  ]
+}

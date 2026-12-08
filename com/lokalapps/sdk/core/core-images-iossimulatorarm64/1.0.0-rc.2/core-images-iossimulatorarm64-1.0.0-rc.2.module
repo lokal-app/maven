@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-images/1.0.0-rc.2/core-images-1.0.0-rc.2.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-images",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-images-iosSimulatorArm64Main-1.0.0-rc.2.klib",
+          "url": "core-images-iossimulatorarm64-1.0.0-rc.2.klib",
+          "size": 60298,
+          "sha512": "5713581cf2979b4bb2163e5f68432f3aa37cf8b64370a99180148ee1bfecfd08283f7210bb374fb7ea7563654ebf02db41705192e8882063582f81dbeb6eb2a2",
+          "sha256": "c338c4bd0cef405d27fe150d08165e2930d3fe11e390d07e95c51537a0385679",
+          "sha1": "2724daf9b4f34798bd7ba2b59e95950d89b1a906",
+          "md5": "f2739db3e8d15b5c28a46fd38a5c468c"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-images-iossimulatorarm64-1.0.0-rc.2-sources.jar",
+          "url": "core-images-iossimulatorarm64-1.0.0-rc.2-sources.jar",
+          "size": 14399,
+          "sha512": "cd942fc60d261cf19aebdbbbad589fb7878e0b99e009723bbb5b21d855be0a7f5060c77b5cdafffd9842d2f24dbb773ca7fc56b6b8f1b1eb32d3ab23d8924fdc",
+          "sha256": "4d1de7324f66073ae8cd88001c8979f7b77200e4fba02e375113cce62e1037ca",
+          "sha1": "8cd6b14864a7a67e6d806f548bdf68a6d994fb51",
+          "md5": "aeb0173eee32f2dfcab9144bcf719a5e"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-images-iossimulatorarm64-1.0.0-rc.2-metadata.jar",
+          "url": "core-images-iossimulatorarm64-1.0.0-rc.2-metadata.jar",
+          "size": 4447,
+          "sha512": "951248be86b5374ed35cfd3e552069d8420071a641c7114254d537b964697122eb9af9c437a5879565c09c14e290a99770d4d130805368adc5e0a50cb1854460",
+          "sha256": "10c0af2866eb62d96dde6e5a1f7f46b2ba82b4b24519a10a005f20720e246c1e",
+          "sha1": "154af768024654c3acbfb95dca3c65a367b27d23",
+          "md5": "2b6bbd690a91f91d86d1f95da394bb27"
+        }
+      ]
+    }
+  ]
+}

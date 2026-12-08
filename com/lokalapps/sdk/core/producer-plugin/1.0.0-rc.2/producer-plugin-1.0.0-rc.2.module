@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "producer-plugin",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "producer-plugin-1.0.0-rc.2.jar",
+          "url": "producer-plugin-1.0.0-rc.2.jar",
+          "size": 65518,
+          "sha512": "3864b5d4976c48f0618332be8278570d778896cd57fbc38b2aaeb258d4b5307ad1bd8d9f28294a2ac7094392321354c81369787bb8e9ec98a5f04bea4fcb8f9e",
+          "sha256": "1fb20963d7c4cc498377be8e22eb0f0c87ff671ba9e6cfbcdf8a3770b5130dc5",
+          "sha1": "2d27ac1c5d4f82a3c188dbb4e21d022a2ff1f5e0",
+          "md5": "759dbc05dc3fe94b0266ed9e299e4c9d"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "producer-plugin-1.0.0-rc.2.jar",
+          "url": "producer-plugin-1.0.0-rc.2.jar",
+          "size": 65518,
+          "sha512": "3864b5d4976c48f0618332be8278570d778896cd57fbc38b2aaeb258d4b5307ad1bd8d9f28294a2ac7094392321354c81369787bb8e9ec98a5f04bea4fcb8f9e",
+          "sha256": "1fb20963d7c4cc498377be8e22eb0f0c87ff671ba9e6cfbcdf8a3770b5130dc5",
+          "sha1": "2d27ac1c5d4f82a3c188dbb4e21d022a2ff1f5e0",
+          "md5": "759dbc05dc3fe94b0266ed9e299e4c9d"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "producer-plugin-1.0.0-rc.2-sources.jar",
+          "url": "producer-plugin-1.0.0-rc.2-sources.jar",
+          "size": 8094,
+          "sha512": "bb40edaf07f919a35d7114efa47343f05d3bc780273f09d8711ca7a03e8c7ada3aafba16a26d2acfee500560600a69a2ca370f0c0537c1ea135f79942a08e222",
+          "sha256": "1b3d8c1e84bf4de747d5249fcd431ac326e95ac7e635dae018059e7471bd30a5",
+          "sha1": "1f5b122608a033df7fa4264cf840380997af238d",
+          "md5": "f7be630d0dacdf4b0ff11dfd4e696b88"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-logging",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-logging-metadata-1.0.0-rc.2.jar",
+          "url": "core-logging-1.0.0-rc.2.jar",
+          "size": 5628,
+          "sha512": "74716bd981825cf2aa3bfbe32e8b45eef1815fe58c331c31a3f130c21a310020a7b3fdff942921d0f62df267406f0e5c596e90547729327281b504b01bc38bf3",
+          "sha256": "f0cf1666dfa2a19eb8d1d6cc6bce3a886b09dcb66fd79c35272e1a47a336b7e1",
+          "sha1": "6af273caf1546c7630f8c0d1d28ecc6ba1843d9d",
+          "md5": "dfc8c5b67f183401d880e9a09bc981f5"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "core-logging-kotlin-1.0.0-rc.2-sources.jar",
+          "url": "core-logging-1.0.0-rc.2-sources.jar",
+          "size": 9087,
+          "sha512": "99600ba995f830aa8303960b5469db1bb7a08f5e580252bf92ea0ef2b9ae293cfa26d8fae0eff18a0ee154913954b470e2336b121fe925d46e99e4af0d9fafd5",
+          "sha256": "9d862855d48f695939d4fe9d41c8c77645b301fca47187be45371c50f8950830",
+          "sha1": "e98095b714979676d840e8e41619152cf73f1fe6",
+          "md5": "3f6fb43fafce85a774301bb9ed1d3448"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-logging-android/1.0.0-rc.2/core-logging-android-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-android",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-logging-android/1.0.0-rc.2/core-logging-android-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-android",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-logging-android/1.0.0-rc.2/core-logging-android-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-android",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-logging-iosarm64/1.0.0-rc.2/core-logging-iosarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-iosarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-logging-iosarm64/1.0.0-rc.2/core-logging-iosarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-iosarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-logging-iosarm64/1.0.0-rc.2/core-logging-iosarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-iosarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-logging-iossimulatorarm64/1.0.0-rc.2/core-logging-iossimulatorarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-iossimulatorarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-logging-iossimulatorarm64/1.0.0-rc.2/core-logging-iossimulatorarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-iossimulatorarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-logging-iossimulatorarm64/1.0.0-rc.2/core-logging-iossimulatorarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-logging-iossimulatorarm64",
+        "version": "1.0.0-rc.2"
+      }
+    }
+  ]
+}
