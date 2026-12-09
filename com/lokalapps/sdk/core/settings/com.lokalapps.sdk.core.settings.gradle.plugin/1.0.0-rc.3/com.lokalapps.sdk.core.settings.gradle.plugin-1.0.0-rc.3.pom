@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.lokalapps.sdk.core.settings</groupId>
+  <artifactId>com.lokalapps.sdk.core.settings.gradle.plugin</artifactId>
+  <version>1.0.0-rc.3</version>
+  <packaging>pom</packaging>
+  <name>settings-plugin</name>
+  <description>Lokal Core SDK: settings-plugin. Shared foundations for Lokal SDKs on Android and iOS.</description>
+  <url>https://github.com/lokal-app/lokal-core-mobile</url>
+  <inceptionYear>2026</inceptionYear>
+  <licenses>
+    <license>
+      <name>The Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>lokal</id>
+      <name>Lokal</name>
+      <url>https://getlokalapp.com</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/lokal-app/lokal-core-mobile.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/lokal-app/lokal-core-mobile.git</developerConnection>
+    <url>https://github.com/lokal-app/lokal-core-mobile</url>
+  </scm>
+  <dependencies>
+    <dependency>
+      <groupId>com.lokalapps.sdk.core</groupId>
+      <artifactId>settings-plugin</artifactId>
+      <version>1.0.0-rc.3</version>
+    </dependency>
+  </dependencies>
+</project>

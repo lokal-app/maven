@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "host-android-plugin",
+    "version": "1.0.0-rc.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-android-plugin-1.0.0-rc.3.jar",
+          "url": "host-android-plugin-1.0.0-rc.3.jar",
+          "size": 38579,
+          "sha512": "6409938f10493d53ba6b8e5fb762aa99d1c8f0b683e0e8cf068fb5ace39e69035ab96652af72d1438334b169a5fc823489fc75d0a1748ead135972079a1e5d17",
+          "sha256": "2f382217b17279eaf7fe1439615b2c6f27b40acb74dbbcda838d830f469e6533",
+          "sha1": "ad98d839f4f6256abb7f41417a8a3b35557f0165",
+          "md5": "24c0ec1ceb95e6191f73e7b944d6da6c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "usage-check",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-android-plugin-1.0.0-rc.3.jar",
+          "url": "host-android-plugin-1.0.0-rc.3.jar",
+          "size": 38579,
+          "sha512": "6409938f10493d53ba6b8e5fb762aa99d1c8f0b683e0e8cf068fb5ace39e69035ab96652af72d1438334b169a5fc823489fc75d0a1748ead135972079a1e5d17",
+          "sha256": "2f382217b17279eaf7fe1439615b2c6f27b40acb74dbbcda838d830f469e6533",
+          "sha1": "ad98d839f4f6256abb7f41417a8a3b35557f0165",
+          "md5": "24c0ec1ceb95e6191f73e7b944d6da6c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "host-android-plugin-1.0.0-rc.3-sources.jar",
+          "url": "host-android-plugin-1.0.0-rc.3-sources.jar",
+          "size": 7659,
+          "sha512": "7948748d1d7d0a7b3b205f87e0432c432b65d393cf4ef631b66749a85fee17b05dd3ff4e8f8bfb72d8fda537a16d6641a07eaf00cb1cf7179fb11cc96762a1c4",
+          "sha256": "77a0ffbe20da6efd6104ea77d8cc3b111d48de86fd2950e73893f92dd7bf0f71",
+          "sha1": "1c3e51d33a8d8f46db7c7b8cf1f0e605a3c3cbb7",
+          "md5": "af4a5ea55e47a785257842a80e1c6d31"
+        }
+      ]
+    }
+  ]
+}
