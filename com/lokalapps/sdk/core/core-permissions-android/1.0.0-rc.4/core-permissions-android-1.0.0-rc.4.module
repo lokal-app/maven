@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-permissions/1.0.0-rc.4/core-permissions-1.0.0-rc.4.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-permissions",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-permissions.aar",
+          "url": "core-permissions-android-1.0.0-rc.4.aar",
+          "size": 91619,
+          "sha512": "596fe2d03f9481c078ed1ce6ea5c7953b2d46b9b9df9ae0356aac58a0d31d227e64cac4c639fd7512860f8cefed2f9c359d25113660f34dcd9245e0e442bfeab",
+          "sha256": "63249087642b55e7824f24a2881e2e91436c0a6d7347db26f63a3c5c7f31e93b",
+          "sha1": "29e23019817380540052a2832a377160116bd449",
+          "md5": "85a48bcabf311b8ffbc1aa969430c624"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-permissions.aar",
+          "url": "core-permissions-android-1.0.0-rc.4.aar",
+          "size": 91619,
+          "sha512": "596fe2d03f9481c078ed1ce6ea5c7953b2d46b9b9df9ae0356aac58a0d31d227e64cac4c639fd7512860f8cefed2f9c359d25113660f34dcd9245e0e442bfeab",
+          "sha256": "63249087642b55e7824f24a2881e2e91436c0a6d7347db26f63a3c5c7f31e93b",
+          "sha1": "29e23019817380540052a2832a377160116bd449",
+          "md5": "85a48bcabf311b8ffbc1aa969430c624"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-permissions-android-1.0.0-rc.4-sources.jar",
+          "url": "core-permissions-android-1.0.0-rc.4-sources.jar",
+          "size": 21296,
+          "sha512": "8cbeacb99675f8930c596ea9333d7417319c0d2f818f9c0368a3d7597e81f11ab1927ef290c2d41817aa199bf848150db16cc71d5a21906e02426a9fa620ae30",
+          "sha256": "9df134a23404822cd6962d571169fe738a15e9a4842f06ebe32cec5bd2838a41",
+          "sha1": "ae40622327d38679bbe1dc51f2e1a25925a4ac45",
+          "md5": "c63d5b9a6e82bbb2319bef2c85910d65"
+        }
+      ]
+    }
+  ]
+}

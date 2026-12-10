@@ -1,0 +1,233 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-images",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-images-metadata-1.0.0-rc.4.jar",
+          "url": "core-images-1.0.0-rc.4.jar",
+          "size": 5465,
+          "sha512": "d3d874859dc4be92375be64a15dfc5e9ed142f3c6f5164696e6bab2a6d69f79ed04493b300ea75efd74946d974ef7ca0e26ed70fdf6e0e65d1753a6a6c492b8d",
+          "sha256": "798d242186419a3122237e6ecafac662478f8a3fd67da2ece6093a1a5b2fb3f7",
+          "sha1": "8bfc1a603515e2cdde58760c44fd6a5321523d59",
+          "md5": "a14088ebfe65213e63531299e904b388"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "core-images-kotlin-1.0.0-rc.4-sources.jar",
+          "url": "core-images-1.0.0-rc.4-sources.jar",
+          "size": 14399,
+          "sha512": "ee4bf7b50f78ca725575010cf7c329895e083986e64e8b2518b81f3d8663e2e8e27224842efff7180681885870fbc7250eeb74037f2b29863a288eb65da4cf04",
+          "sha256": "e8abb326f537daf1b0493535526a5db73b56827b71ff032d782fc7e0d61b67df",
+          "sha1": "0b3b40ea4a18793e161f12b41142c676ceaf7651",
+          "md5": "ff1379b435306b17175f55c645a3d4b2"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-images-android/1.0.0-rc.4/core-images-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-images-android/1.0.0-rc.4/core-images-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-images-android/1.0.0-rc.4/core-images-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-images-iosarm64/1.0.0-rc.4/core-images-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-images-iosarm64/1.0.0-rc.4/core-images-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-images-iosarm64/1.0.0-rc.4/core-images-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-images-iossimulatorarm64/1.0.0-rc.4/core-images-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-images-iossimulatorarm64/1.0.0-rc.4/core-images-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-images-iossimulatorarm64/1.0.0-rc.4/core-images-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-images-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    }
+  ]
+}

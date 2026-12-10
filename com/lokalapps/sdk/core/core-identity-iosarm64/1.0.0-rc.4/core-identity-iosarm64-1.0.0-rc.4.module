@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-identity/1.0.0-rc.4/core-identity-1.0.0-rc.4.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-identity",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-identity-iosArm64Main-1.0.0-rc.4.klib",
+          "url": "core-identity-iosarm64-1.0.0-rc.4.klib",
+          "size": 5362,
+          "sha512": "585f2f9214f9862d5f9b187c162054d757c7137583b7c66ad6c24baf0dd54c4799294f7024f08b7385117c79cd736cc975197b1fbea901b1c0efd4227306beab",
+          "sha256": "6cec59d629c04cba2e7b1d870d07130993d34d3655b8b92a5ea0a05b4e2d6b77",
+          "sha1": "f3af309a60d2f46c6a0b33ca7913397a1b1d42eb",
+          "md5": "3b3164a38d98943c88741db4c84129ef"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-identity-iosarm64-1.0.0-rc.4-sources.jar",
+          "url": "core-identity-iosarm64-1.0.0-rc.4-sources.jar",
+          "size": 1628,
+          "sha512": "34fbed9fe98a9a68d8d55d723da91dc72b44ee43e21471ff5f3f563bab4ad52229bd6ba84975dd1bec4be3f43faf4e0f972845e63daa6ac3a9cd781ce3f26d42",
+          "sha256": "d2c3264adf96f71f1860bf24fa7c1ab0b44d9a5480815d678e6bc2aefa8b3a43",
+          "sha1": "360582a6d0294d46161adc5b0be87b5cdd11b013",
+          "md5": "c52ca74f5e186e0ca304e2dc452bb184"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-identity-iosarm64-1.0.0-rc.4-metadata.jar",
+          "url": "core-identity-iosarm64-1.0.0-rc.4-metadata.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    }
+  ]
+}
