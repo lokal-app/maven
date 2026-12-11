@@ -1,0 +1,149 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../web-checkout/1.0.0-rc.2/web-checkout-1.0.0-rc.2.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "web-checkout",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "webview",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "web-checkout-iosSimulatorArm64Main-1.0.0-rc.2.klib",
+          "url": "web-checkout-iossimulatorarm64-1.0.0-rc.2.klib",
+          "size": 26734,
+          "sha512": "f6a6566419c7591b74657cb0f9b62b88811e26c980fca6796621337281b1c7ff18c48178d8016207e5aadc7621197fd8dc554c9b8ef92e466547e6e177577d94",
+          "sha256": "6d9f72cd067fda9b41d1dfce3dd8592cd59a2c2818d8d9d9a420792e928ae810",
+          "sha1": "a55c568f818ca4a7157af388ba59bbb420db1619",
+          "md5": "a88799e0dba3870d9cd43c4aebff6f93"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "webview",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "web-checkout-iossimulatorarm64-1.0.0-rc.2-metadata.jar",
+          "url": "web-checkout-iossimulatorarm64-1.0.0-rc.2-metadata.jar",
+          "size": 3148,
+          "sha512": "11826bbfea94db1cf6e4d7329aa22b51f97f5059e2ad2661574e338ca0503f144f4ef70625177337a88c673390889a10c196fca67f3dff70176a4d89985ab8ab",
+          "sha256": "c24c610f5a80621557bcec893b4b45d0ad9ec9cbf60d30c3015807d992a9691b",
+          "sha1": "b2a6c4b7d934b47dff5f919909609e0158d3642d",
+          "md5": "1e23444b04b58750b938e23c96eb8f70"
+        }
+      ]
+    }
+  ]
+}

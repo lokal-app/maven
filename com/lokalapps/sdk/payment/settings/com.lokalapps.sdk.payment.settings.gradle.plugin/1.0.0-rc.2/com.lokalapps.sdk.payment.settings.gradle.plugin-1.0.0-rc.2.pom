@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.lokalapps.sdk.payment.settings</groupId>
+  <artifactId>com.lokalapps.sdk.payment.settings.gradle.plugin</artifactId>
+  <version>1.0.0-rc.2</version>
+  <packaging>pom</packaging>
+  <name>payment-plugin</name>
+  <description>Lokal Payment SDK: payment-plugin.</description>
+  <url>https://github.com/lokal-app/lokal-payment-mobile</url>
+  <licenses>
+    <license>
+      <name>The Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>lokal</id>
+      <name>Lokal</name>
+      <url>https://getlokalapp.com</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/lokal-app/lokal-payment-mobile.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/lokal-app/lokal-payment-mobile.git</developerConnection>
+    <url>https://github.com/lokal-app/lokal-payment-mobile</url>
+  </scm>
+  <dependencies>
+    <dependency>
+      <groupId>com.lokalapps.sdk.payment</groupId>
+      <artifactId>payment-plugin</artifactId>
+      <version>1.0.0-rc.2</version>
+    </dependency>
+  </dependencies>
+</project>

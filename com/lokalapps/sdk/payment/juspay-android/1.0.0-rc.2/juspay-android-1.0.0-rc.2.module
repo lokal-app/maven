@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../juspay/1.0.0-rc.2/juspay-1.0.0-rc.2.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "juspay",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "juspay.aar",
+          "url": "juspay-android-1.0.0-rc.2.aar",
+          "size": 49247,
+          "sha512": "a09ec2ec040b7bc0b3a9e01864387a6cf0edaa4b4ffbc45b313b4deee190fa6f60d3f9cc7523a81f838f6eddf6e8b16ebb29a8c915d8bf67eb87d15099bbff06",
+          "sha256": "f447e22ee348e0a3714d2676bd942519761c53dd14e0883fde0024e962aa6ba0",
+          "sha1": "06079477df7456437a62e839db3c8b0f746416d0",
+          "md5": "a481242ece553ab4e5f4d8a4cb044614"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "androidx.fragment",
+          "module": "fragment",
+          "version": {
+            "requires": "1.8.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "juspay.aar",
+          "url": "juspay-android-1.0.0-rc.2.aar",
+          "size": 49247,
+          "sha512": "a09ec2ec040b7bc0b3a9e01864387a6cf0edaa4b4ffbc45b313b4deee190fa6f60d3f9cc7523a81f838f6eddf6e8b16ebb29a8c915d8bf67eb87d15099bbff06",
+          "sha256": "f447e22ee348e0a3714d2676bd942519761c53dd14e0883fde0024e962aa6ba0",
+          "sha1": "06079477df7456437a62e839db3c8b0f746416d0",
+          "md5": "a481242ece553ab4e5f4d8a4cb044614"
+        }
+      ]
+    }
+  ]
+}

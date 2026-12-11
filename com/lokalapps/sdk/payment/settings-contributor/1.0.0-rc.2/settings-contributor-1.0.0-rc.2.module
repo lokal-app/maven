@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "settings-contributor",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-contributor-1.0.0-rc.2.jar",
+          "url": "settings-contributor-1.0.0-rc.2.jar",
+          "size": 8553,
+          "sha512": "f53142f86325de08b75171ba7403512c24588da73624f02f9a4b25cf38cfdc5011d1c6c53d9911b90f434be0957bb17b99d75d5e28eb8169139cbe3a2760b433",
+          "sha256": "8b62095c88756b0ef8d11d20156cd1fab4c4269372ba61a2534caf5aa4e90014",
+          "sha1": "9232eb42ea67b2f05e4b8d14ac7a20e148072db3",
+          "md5": "1c5070e5eed503ec8d1b40ea118c55a8"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "settings-spi",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-contributor-1.0.0-rc.2.jar",
+          "url": "settings-contributor-1.0.0-rc.2.jar",
+          "size": 8553,
+          "sha512": "f53142f86325de08b75171ba7403512c24588da73624f02f9a4b25cf38cfdc5011d1c6c53d9911b90f434be0957bb17b99d75d5e28eb8169139cbe3a2760b433",
+          "sha256": "8b62095c88756b0ef8d11d20156cd1fab4c4269372ba61a2534caf5aa4e90014",
+          "sha1": "9232eb42ea67b2f05e4b8d14ac7a20e148072db3",
+          "md5": "1c5070e5eed503ec8d1b40ea118c55a8"
+        }
+      ]
+    }
+  ]
+}
