@@ -1,0 +1,100 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-permissions-microphone/1.0.0-rc.5/core-permissions-microphone-1.0.0-rc.5.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-permissions-microphone",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-permissions-microphone.aar",
+          "url": "core-permissions-microphone-android-1.0.0-rc.5.aar",
+          "size": 2219,
+          "sha512": "0f7afac823162e4b00fbad85d803e00d5f55c4fb70ac9ad5ddbf8bd7577f2f91ba01d43b6a188ac5065d85e74386cf15e58f80444f6f6343922c6fe0f01499d0",
+          "sha256": "549b6207cd66a235360bb2bc3d4d69988883b3c154af34c87e8cb2385a58a4dc",
+          "sha1": "4ae196b00e15457ee42c81ee3451dabd0c396a6f",
+          "md5": "2cb4e6129fbff4836a68485b3c3bc7ba"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-permissions-microphone.aar",
+          "url": "core-permissions-microphone-android-1.0.0-rc.5.aar",
+          "size": 2219,
+          "sha512": "0f7afac823162e4b00fbad85d803e00d5f55c4fb70ac9ad5ddbf8bd7577f2f91ba01d43b6a188ac5065d85e74386cf15e58f80444f6f6343922c6fe0f01499d0",
+          "sha256": "549b6207cd66a235360bb2bc3d4d69988883b3c154af34c87e8cb2385a58a4dc",
+          "sha1": "4ae196b00e15457ee42c81ee3451dabd0c396a6f",
+          "md5": "2cb4e6129fbff4836a68485b3c3bc7ba"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-permissions-microphone-android-1.0.0-rc.5-sources.jar",
+          "url": "core-permissions-microphone-android-1.0.0-rc.5-sources.jar",
+          "size": 3332,
+          "sha512": "59aff5357cadea4cfec3916b6ec1784992d0ad95b20188d7ee88319991b6d400ccf5e9a425692cc7cf347b386f52630c53c0f0e3bb305d5ecd0dc7181482d17d",
+          "sha256": "901a857dd5931a85d6d4c33633b5f684ed8f6d55f0b058a5e908d6aa37dd050b",
+          "sha1": "e918cdb8cbf0a4cc6ee25afa577a954f919c1515",
+          "md5": "19cbec3c8917bed9add605781befd496"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "host-plugin",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-plugin-1.0.0-rc.5.jar",
+          "url": "host-plugin-1.0.0-rc.5.jar",
+          "size": 253957,
+          "sha512": "f24d1e78e023c5d1da71d87808561bc52bf9338398de57a8a5d1e2ca10aa98e006a1babdd1a44b5d9b04974b6c9d5bfc708cd13aa47c7aea51fe6e5b637eb091",
+          "sha256": "6e6a19c5663aa435e989dd6aeb4e3b4370a979e6ff0a79365fcab137e0f5da13",
+          "sha1": "423dec1bde25041824c8291077bf64778538b481",
+          "md5": "24fb95b60005f31836953a874404da1e"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "usage-check",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-plugin-1.0.0-rc.5.jar",
+          "url": "host-plugin-1.0.0-rc.5.jar",
+          "size": 253957,
+          "sha512": "f24d1e78e023c5d1da71d87808561bc52bf9338398de57a8a5d1e2ca10aa98e006a1babdd1a44b5d9b04974b6c9d5bfc708cd13aa47c7aea51fe6e5b637eb091",
+          "sha256": "6e6a19c5663aa435e989dd6aeb4e3b4370a979e6ff0a79365fcab137e0f5da13",
+          "sha1": "423dec1bde25041824c8291077bf64778538b481",
+          "md5": "24fb95b60005f31836953a874404da1e"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "host-plugin-1.0.0-rc.5-sources.jar",
+          "url": "host-plugin-1.0.0-rc.5-sources.jar",
+          "size": 56493,
+          "sha512": "52da51615acf8703ae448fb134e63a4b7815aa3c44f1144aeec357484107834d2265c495c5c2d5d564b150dde291d22b277b8a03fa8e89f0732ee664a82f7eef",
+          "sha256": "8fd79978e5cc487c26d02fabdc299002adc8b63b814d0246324de0520a57ec2d",
+          "sha1": "29611fcb070667c1ec94937a16b3d9fbd2c0d882",
+          "md5": "4d82a77803d59f62170bd1b05464cd78"
+        }
+      ]
+    }
+  ]
+}

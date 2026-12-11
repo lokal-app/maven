@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "logging-compiler-plugin",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "logging-compiler-plugin-1.0.0-rc.5.jar",
+          "url": "logging-compiler-plugin-1.0.0-rc.5.jar",
+          "size": 15642,
+          "sha512": "ce29f4132d9c9a86cf01afc6cc8db5c56d46fa06a691fdce6c3b62c18a961915e6efbb09ee98bb79944b1a690b730e75e19b4be6e6da55a94354a14bae1403cd",
+          "sha256": "701e0d52fe3b928dc5bc39073548365542d2745e194618f48bd3c8586eb9c0f4",
+          "sha1": "93667ad0bef985f1c5e987918b017e1c6ce9e1d4",
+          "md5": "b6c20e1d3e777020dc3eb0ecd2159dcf"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "logging-compiler-plugin-1.0.0-rc.5.jar",
+          "url": "logging-compiler-plugin-1.0.0-rc.5.jar",
+          "size": 15642,
+          "sha512": "ce29f4132d9c9a86cf01afc6cc8db5c56d46fa06a691fdce6c3b62c18a961915e6efbb09ee98bb79944b1a690b730e75e19b4be6e6da55a94354a14bae1403cd",
+          "sha256": "701e0d52fe3b928dc5bc39073548365542d2745e194618f48bd3c8586eb9c0f4",
+          "sha1": "93667ad0bef985f1c5e987918b017e1c6ce9e1d4",
+          "md5": "b6c20e1d3e777020dc3eb0ecd2159dcf"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "logging-compiler-plugin-1.0.0-rc.5-sources.jar",
+          "url": "logging-compiler-plugin-1.0.0-rc.5-sources.jar",
+          "size": 4054,
+          "sha512": "256a16db00ef1a09e99891fa2e8f7d8e5d4a8265b81c53c611ebe8d75ea5783254a56d7339ee3fca3ee59d6df952908a8f847ffae7f3e3518760854a5b1bb4fd",
+          "sha256": "8661e479dbd3fd79b7df8fca21dcdb153de0f9339bfdad5a36066f6bfabb624b",
+          "sha1": "605abf6c34ca19f7afc7ec305366068652761841",
+          "md5": "0440cd86aabf1ce5b102cea1d8896a2a"
+        }
+      ]
+    }
+  ]
+}

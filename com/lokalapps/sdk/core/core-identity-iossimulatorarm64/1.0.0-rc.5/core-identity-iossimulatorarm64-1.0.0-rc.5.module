@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-identity/1.0.0-rc.5/core-identity-1.0.0-rc.5.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-identity",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-identity-iosSimulatorArm64Main-1.0.0-rc.5.klib",
+          "url": "core-identity-iossimulatorarm64-1.0.0-rc.5.klib",
+          "size": 5427,
+          "sha512": "7d21669925df2e1b45e9639fbd5c9568353367c98e3297c16f21098a477a9ce9bec8d4c4fe54ce82df6712e516dcd07c43348b4446b5c728b84f10a679dbf273",
+          "sha256": "4b4c981ce9a29e929a2db4aab7596c5ccc814113718459f98d249f45f9021001",
+          "sha1": "b3017f236a94258a1851b71d0cfaa4bf4ad7dc1e",
+          "md5": "b527b07de5ce8b4ce753bd5bdbd6c69b"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-identity-iossimulatorarm64-1.0.0-rc.5-sources.jar",
+          "url": "core-identity-iossimulatorarm64-1.0.0-rc.5-sources.jar",
+          "size": 1628,
+          "sha512": "34fbed9fe98a9a68d8d55d723da91dc72b44ee43e21471ff5f3f563bab4ad52229bd6ba84975dd1bec4be3f43faf4e0f972845e63daa6ac3a9cd781ce3f26d42",
+          "sha256": "d2c3264adf96f71f1860bf24fa7c1ab0b44d9a5480815d678e6bc2aefa8b3a43",
+          "sha1": "360582a6d0294d46161adc5b0be87b5cdd11b013",
+          "md5": "c52ca74f5e186e0ca304e2dc452bb184"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-identity-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "url": "core-identity-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    }
+  ]
+}
