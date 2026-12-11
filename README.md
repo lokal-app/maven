@@ -55,12 +55,12 @@ A library doesn't write to this repository. This repository takes a release from
    - Each library's list of versions (`maven-metadata.xml`): it's written here, so it has no signature. It must be exactly the list this repository writes for the versions that are there.
    - The landing page isn't taken from that branch. What goes online is [site/index.html](site/index.html) from `main`.
 
-No workflow here uses a secret. What proves a release is Lokal's is its signature.
+What proves a release is Lokal's is its signature. The one secret here is the deploy key that **Add a release** pushes to `published` with; it proves nothing about a release, it only decides who can write to that branch.
 
 ## Two branches
 
 - **`main`** has the checks, the list of who may publish, the trusted keys and the landing page. It changes only through a pull request, and the checks' tests must pass.
-- **`published`** has what's served, and nothing else. The **Add a release** workflow is what writes to it. It can't be deleted or rewritten, so its history is the record of everything published. GitHub can't keep everyone with write access from pushing to it while letting that workflow through, which is why it's checked whole before every deployment. Deployments are taken from `main` only.
+- **`published`** has what's served, and nothing else. It can't be deleted or rewritten, so its history is the record of everything published. Only the repository's **Publish** deploy key may push to it, admins included. **Add a release** has that key, from the `publish` environment, which gives it to jobs running from `main` only. The branch is still checked whole before every deployment. Deployments are taken from `main` only.
 
 ## Adding a library
 

@@ -9,7 +9,9 @@ name: Add a release
 # The checks, the list of who may publish and the trusted keys are on main, which only changes through a pull request.
 # What's published is on the `published` branch, which only this workflow writes to and which can't be rewritten.
 #
-# Nothing here uses a secret. The archive is public, and the commit is made with this workflow's own permission.
+# The archive is public. The commit is pushed with the repository's "Publish" deploy key, the only one the `published`
+# branch takes a push from. Its private half is the PUBLISH_DEPLOY_KEY secret of the `publish` environment, which takes
+# jobs from main only: this workflow run from any other branch gets no key, and can't push.
 on:
   workflow_dispatch:
     inputs:
@@ -33,24 +35,27 @@ permissions:
 jobs:
   add:
     runs-on: ubuntu-latest
+    # Holds the deploy key, and takes jobs from main only.
+    environment: publish
     permissions:
-      contents: write
+      contents: read
     env:
       # Passed as data, never pasted into a command: what's typed into the form is not to be run.
       LIBRARY: ${{ inputs.repository }}
       TAG: ${{ inputs.tag }}
     steps:
       - name: Checkout the checks
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # This checkout keeps the job's token: the commit below is pushed with it.
+      # This checkout keeps the deploy key: the commit below is pushed with it.
       - name: Checkout what's published
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: published
           path: published
+          ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}
 
       - name: Download the release's archive
         run: gh release download "$TAG" --repo "$LIBRARY" --pattern maven-repository.zip --dir "$RUNNER_TEMP/release"
