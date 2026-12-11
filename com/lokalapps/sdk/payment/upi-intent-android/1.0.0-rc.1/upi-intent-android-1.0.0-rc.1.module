@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../upi-intent/1.0.0-rc.1/upi-intent-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "upi-intent",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent.aar",
+          "url": "upi-intent-android-1.0.0-rc.1.aar",
+          "size": 67206,
+          "sha512": "5f96231b86d99d9ab800a87897d4c01c77c3d818d8c99a0f9745a03d143ab3950c843fcb7f47c428b2314ee5c35ec079c0da70c5e569441ceffcd5cdcd169492",
+          "sha256": "3a562371255eb1a9a4268e9022f7bccc259120ed5f331b0a9279d1d9fb2d8905",
+          "sha1": "e2b8462a0b0057a72e9b7540f06f0eb9715a05f1",
+          "md5": "95ad1093f6ac4611b23ba9a2b440c651"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "com.google.android.material",
+          "module": "material",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent.aar",
+          "url": "upi-intent-android-1.0.0-rc.1.aar",
+          "size": 67206,
+          "sha512": "5f96231b86d99d9ab800a87897d4c01c77c3d818d8c99a0f9745a03d143ab3950c843fcb7f47c428b2314ee5c35ec079c0da70c5e569441ceffcd5cdcd169492",
+          "sha256": "3a562371255eb1a9a4268e9022f7bccc259120ed5f331b0a9279d1d9fb2d8905",
+          "sha1": "e2b8462a0b0057a72e9b7540f06f0eb9715a05f1",
+          "md5": "95ad1093f6ac4611b23ba9a2b440c651"
+        }
+      ]
+    }
+  ]
+}

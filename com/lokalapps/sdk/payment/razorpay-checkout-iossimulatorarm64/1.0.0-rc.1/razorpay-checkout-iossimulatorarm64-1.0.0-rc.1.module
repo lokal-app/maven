@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../razorpay-checkout/1.0.0-rc.1/razorpay-checkout-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "razorpay-checkout",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-checkout-iosSimulatorArm64Main-1.0.0-rc.1.klib",
+          "url": "razorpay-checkout-iossimulatorarm64-1.0.0-rc.1.klib",
+          "size": 32013,
+          "sha512": "b65adbc815a4636deab2de7ac4332ee3726e1664bea1973031fa0cfc095d85d2e83f66a8137081d164c21f7c0a1c24c907524240346aeb84110fc6748ec6ddd9",
+          "sha256": "84dedb0420b3e5fad84605cc85d1a51fd9f6e2dde27bd2de528f68dc1420ac65",
+          "sha1": "48f5eec02917e3ef644e26bb7faf3ef76d036323",
+          "md5": "ce8b72f4cab58da3a204d546fe7c8069"
+        },
+        {
+          "name": "razorpay-checkout-iosSimulatorArm64Cinterop-RazorpayMain-1.0.0-rc.1.klib",
+          "url": "razorpay-checkout-iossimulatorarm64-1.0.0-rc.1-cinterop-Razorpay.klib",
+          "size": 19630,
+          "sha512": "76d81c7b89f4a5405feba0e5a1aac2fbbc220a5b8306e14e744a22e6b94541688a3be6f01d50990c083563e85d8bfff20ea30979c185721c232d951cad0167a9",
+          "sha256": "48055ca76d5cae38ca62390a590d5e04919fe13c1a3a59bb916ce930efeb03a1",
+          "sha1": "34b65be3f1d4595fee3910724b21494cbb3cc2cb",
+          "md5": "cf39099389f60c6be6f048623c014d9b"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-checkout-iossimulatorarm64-1.0.0-rc.1-metadata.jar",
+          "url": "razorpay-checkout-iossimulatorarm64-1.0.0-rc.1-metadata.jar",
+          "size": 36108,
+          "sha512": "f7866d7d872cbec8c6bb563f56842c2626559725f8ccad291bdcd31affaddedee75ffc3b4f807730147a08bb83b00406d010a19f6eee4fed2273bfdc710e80f6",
+          "sha256": "1d233c29625ed0bde35752f23715834f758715be1ba138df6bc83f192e0218c9",
+          "sha1": "be7a61e0b9b04be7d627b5d683940cabcb70e597",
+          "md5": "d978c66913aa049c2b1aa9ad0fa921c5"
+        }
+      ]
+    }
+  ]
+}

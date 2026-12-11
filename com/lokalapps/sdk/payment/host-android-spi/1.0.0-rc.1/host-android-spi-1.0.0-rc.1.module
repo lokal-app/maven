@@ -1,0 +1,96 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "host-android-spi",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-android-spi-1.0.0-rc.1.jar",
+          "url": "host-android-spi-1.0.0-rc.1.jar",
+          "size": 1629,
+          "sha512": "512f4bb9e5f3dd688afa531f34ba33781b032240ea11365bf4e1c4c75f5df99fcfe9332bf234f8b9f1d0fcf66e5eb7e9f402724834d1a5c4515da0c081e0a3e1",
+          "sha256": "222bcf577ccac814ab49f1fca32583502cdd1f2f50de46e4868cc6a63882e3cd",
+          "sha1": "68fd7455dc9300cebffe11436b1c1460c08d6f44",
+          "md5": "cfbf3fa6f51247a2f5654ee97fda3ecc"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-android-spi-1.0.0-rc.1.jar",
+          "url": "host-android-spi-1.0.0-rc.1.jar",
+          "size": 1629,
+          "sha512": "512f4bb9e5f3dd688afa531f34ba33781b032240ea11365bf4e1c4c75f5df99fcfe9332bf234f8b9f1d0fcf66e5eb7e9f402724834d1a5c4515da0c081e0a3e1",
+          "sha256": "222bcf577ccac814ab49f1fca32583502cdd1f2f50de46e4868cc6a63882e3cd",
+          "sha1": "68fd7455dc9300cebffe11436b1c1460c08d6f44",
+          "md5": "cfbf3fa6f51247a2f5654ee97fda3ecc"
+        }
+      ]
+    }
+  ]
+}

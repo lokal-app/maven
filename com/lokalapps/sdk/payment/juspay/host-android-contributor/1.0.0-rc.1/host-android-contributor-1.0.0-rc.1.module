@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment.juspay",
+    "module": "host-android-contributor",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-android-contributor-1.0.0-rc.1.jar",
+          "url": "host-android-contributor-1.0.0-rc.1.jar",
+          "size": 6001,
+          "sha512": "1fe309d7e0265d5bee6034964e861837970ee85f64e5749481ea6ca06519243c6e8ef88107d80937e4c8f838dfd2de914ba460dbfdcfea3ea60aff14679fef42",
+          "sha256": "e5ab0ff722527091000f1f45691c6bb5dd8918660e1526eedb5ec0c75ab6c35c",
+          "sha1": "63319f93dfa887feeaa3051b8a19bb00964fe72b",
+          "md5": "c497fa87b82320f99687124b780fc3eb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-android-contributor-1.0.0-rc.1.jar",
+          "url": "host-android-contributor-1.0.0-rc.1.jar",
+          "size": 6001,
+          "sha512": "1fe309d7e0265d5bee6034964e861837970ee85f64e5749481ea6ca06519243c6e8ef88107d80937e4c8f838dfd2de914ba460dbfdcfea3ea60aff14679fef42",
+          "sha256": "e5ab0ff722527091000f1f45691c6bb5dd8918660e1526eedb5ec0c75ab6c35c",
+          "sha1": "63319f93dfa887feeaa3051b8a19bb00964fe72b",
+          "md5": "c497fa87b82320f99687124b780fc3eb"
+        }
+      ]
+    }
+  ]
+}

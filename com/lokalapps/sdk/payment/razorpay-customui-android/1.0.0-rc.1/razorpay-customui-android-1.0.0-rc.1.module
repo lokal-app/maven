@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../razorpay-customui/1.0.0-rc.1/razorpay-customui-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "razorpay-customui",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-customui.aar",
+          "url": "razorpay-customui-android-1.0.0-rc.1.aar",
+          "size": 46264,
+          "sha512": "db417d2598ed6bfa9181c8e5d7b683c901e2216b3736ab103a3aed2bcb84ff5978feadc5e3fd8bf51b46a7a2ab5ebef95f469a9a24d3fd6c5904bbd019ac9326",
+          "sha256": "edaceb665ef33f71fbdaef061891f380a741851b5b8e121f5ecd07717420e1d9",
+          "sha1": "43cb38c064534fc3430dd7cc4de4be3089536082",
+          "md5": "fc4b1795617aa834a7f3248d051c8ff4"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "com.razorpay",
+          "module": "customui",
+          "version": {
+            "requires": "3.9.22"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-customui.aar",
+          "url": "razorpay-customui-android-1.0.0-rc.1.aar",
+          "size": 46264,
+          "sha512": "db417d2598ed6bfa9181c8e5d7b683c901e2216b3736ab103a3aed2bcb84ff5978feadc5e3fd8bf51b46a7a2ab5ebef95f469a9a24d3fd6c5904bbd019ac9326",
+          "sha256": "edaceb665ef33f71fbdaef061891f380a741851b5b8e121f5ecd07717420e1d9",
+          "sha1": "43cb38c064534fc3430dd7cc4de4be3089536082",
+          "md5": "fc4b1795617aa834a7f3248d051c8ff4"
+        }
+      ]
+    }
+  ]
+}

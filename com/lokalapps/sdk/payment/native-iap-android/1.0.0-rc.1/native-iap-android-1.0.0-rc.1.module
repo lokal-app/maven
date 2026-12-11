@@ -1,0 +1,114 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../native-iap/1.0.0-rc.1/native-iap-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "native-iap",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "native-iap.aar",
+          "url": "native-iap-android-1.0.0-rc.1.aar",
+          "size": 24272,
+          "sha512": "02c9cd45becb558af38728fe453f1802b4ca7f69e0ea9d6f925e56f018c4607e7ed8c005ea546460b8686e8c500eedd1b4e88a5ad52f632adf6a7c21191e6a0f",
+          "sha256": "d65afab5f4538e47375ee438549926bcf645d5dccc0bdc7eae5a1e02d67524e1",
+          "sha1": "7d571ed0cf6e45af92a4f0153e544d184b402db1",
+          "md5": "f28c8f611c5d1368a90437c3cc500308"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "native-iap.aar",
+          "url": "native-iap-android-1.0.0-rc.1.aar",
+          "size": 24272,
+          "sha512": "02c9cd45becb558af38728fe453f1802b4ca7f69e0ea9d6f925e56f018c4607e7ed8c005ea546460b8686e8c500eedd1b4e88a5ad52f632adf6a7c21191e6a0f",
+          "sha256": "d65afab5f4538e47375ee438549926bcf645d5dccc0bdc7eae5a1e02d67524e1",
+          "sha1": "7d571ed0cf6e45af92a4f0153e544d184b402db1",
+          "md5": "f28c8f611c5d1368a90437c3cc500308"
+        }
+      ]
+    }
+  ]
+}

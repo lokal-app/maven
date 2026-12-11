@@ -1,0 +1,164 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "webview",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "webview-metadata-1.0.0-rc.1.jar",
+          "url": "webview-1.0.0-rc.1.jar",
+          "size": 7322,
+          "sha512": "62d072c2370a9198de1604e8b5011965f28996af688a16b632b56b3bc965eacbea27b1c98d4381f159515bb223e6c22cc2425ffab7a76be76ce9a9b40be8e648",
+          "sha256": "d8acc367fa744ea18984988a76ae1146a41d796fa0e48f9d358d37530c3ff8c0",
+          "sha1": "88c09a5b908f7c7f73e501a1a66a37c657cce91d",
+          "md5": "ba428c803422bf40b84b702fe059394f"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../webview-android/1.0.0-rc.1/webview-android-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "webview-android",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../webview-android/1.0.0-rc.1/webview-android-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "webview-android",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../webview-iosarm64/1.0.0-rc.1/webview-iosarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "webview-iosarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../webview-iosarm64/1.0.0-rc.1/webview-iosarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "webview-iosarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../webview-iossimulatorarm64/1.0.0-rc.1/webview-iossimulatorarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "webview-iossimulatorarm64",
+        "version": "1.0.0-rc.1"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../webview-iossimulatorarm64/1.0.0-rc.1/webview-iossimulatorarm64-1.0.0-rc.1.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "webview-iossimulatorarm64",
+        "version": "1.0.0-rc.1"
+      }
+    }
+  ]
+}
