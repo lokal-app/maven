@@ -1,3 +1,4 @@
 {
-  "lokal-app/lokal-core-mobile": ["com.lokalapps.sdk.core"]
+  "lokal-app/lokal-core-mobile": ["com.lokalapps.sdk.core"],
+  "lokal-app/lokal-payment-mobile": ["com.lokalapps.sdk.payment"]
 }

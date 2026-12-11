@@ -34,6 +34,7 @@ dependencyResolutionManagement {
 | Library | Group | Source |
 |---|---|---|
 | Lokal Core | `com.lokalapps.sdk.core` | [lokal-app/lokal-core-mobile](https://github.com/lokal-app/lokal-core-mobile) |
+| Lokal Payment | `com.lokalapps.sdk.payment` | [lokal-app/lokal-payment-mobile](https://github.com/lokal-app/lokal-payment-mobile) |
 
 A published version never changes and is never removed.
 
