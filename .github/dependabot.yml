@@ -1,0 +1,8 @@
+# The workflows' actions are pinned to a commit, as the repository's Actions settings require. This keeps those pins
+# up to date: a pull request for each new release of an action, which the checks' tests must pass like any other.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
