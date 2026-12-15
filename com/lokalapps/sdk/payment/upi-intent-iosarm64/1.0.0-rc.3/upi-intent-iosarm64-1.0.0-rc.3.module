@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../upi-intent/1.0.0-rc.3/upi-intent-1.0.0-rc.3.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "upi-intent",
+    "version": "1.0.0-rc.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent-iosArm64Main-1.0.0-rc.3.klib",
+          "url": "upi-intent-iosarm64-1.0.0-rc.3.klib",
+          "size": 73806,
+          "sha512": "5fcf526bd3711f0420cc1ce4256041cfacff713c049e24e2990699e37c15f9db5b80bf7384e0d0df4a90fbb955c4fc8253cf5e57880fcdd35a2e42a7f6cb604e",
+          "sha256": "f4240a3060b880953bce0b76707765056c7c6d7b747fbdebb6960b8e46aff881",
+          "sha1": "affabad5f787f18e6133b0e76fb9eb8694983069",
+          "md5": "2ff332fc9443b2a836fa0e683c475d22"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent-iosarm64-1.0.0-rc.3-metadata.jar",
+          "url": "upi-intent-iosarm64-1.0.0-rc.3-metadata.jar",
+          "size": 7132,
+          "sha512": "0b4dc3594624cc504ffcb45fe780fe89c9242bc99939f0480d951110c6fbcb1e2aedebf9f24b5d64ddbc8b1f9aa1cf655189097cbd763a1aebb9cc3e3a64af32",
+          "sha256": "d0a88da32358ea90f7a559ad265f0dced5ab4822aa222b55b4244f7fce30bd4d",
+          "sha1": "7c7d57f5addfe74e5650e0f86e6fd3be8a82c2e8",
+          "md5": "96f0b1864de57b770bfafc998c1ecf7e"
+        }
+      ]
+    }
+  ]
+}

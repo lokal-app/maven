@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../web-checkout/1.0.0-rc.3/web-checkout-1.0.0-rc.3.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "web-checkout",
+    "version": "1.0.0-rc.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "web-checkout.aar",
+          "url": "web-checkout-android-1.0.0-rc.3.aar",
+          "size": 25708,
+          "sha512": "b41372e2625bd704ef53928713dbf86764664dce1e3e4bd217f34cb83d5ab47a21b6788caa376e6b1984ba4e3bca5375fd399bf584c84d001985a3f40bd4ff3c",
+          "sha256": "acf4deb202b1f253af0bbf58f5a0b9678741aeff7ef81a7e14de64fe5d3ed2d3",
+          "sha1": "c6736abff70f64eff9296cfc000bacc898cc3343",
+          "md5": "eb9db4912390aa855d07849ac13cfb01"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "webview",
+          "version": {
+            "requires": "1.0.0-rc.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "web-checkout.aar",
+          "url": "web-checkout-android-1.0.0-rc.3.aar",
+          "size": 25708,
+          "sha512": "b41372e2625bd704ef53928713dbf86764664dce1e3e4bd217f34cb83d5ab47a21b6788caa376e6b1984ba4e3bca5375fd399bf584c84d001985a3f40bd4ff3c",
+          "sha256": "acf4deb202b1f253af0bbf58f5a0b9678741aeff7ef81a7e14de64fe5d3ed2d3",
+          "sha1": "c6736abff70f64eff9296cfc000bacc898cc3343",
+          "md5": "eb9db4912390aa855d07849ac13cfb01"
+        }
+      ]
+    }
+  ]
+}
