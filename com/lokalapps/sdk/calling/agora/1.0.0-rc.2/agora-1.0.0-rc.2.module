@@ -1,0 +1,164 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.calling",
+    "module": "agora",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "core",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "agora-metadata-1.0.0-rc.2.jar",
+          "url": "agora-1.0.0-rc.2.jar",
+          "size": 26774,
+          "sha512": "566d95cfa348da1ca3f63f4e1269790b82b51c8c57311fbbc78a94ee64d3ca3eeca0547b966046c0ed5b76b4ab7231faf341aa76204b5510d2257a9647bdff4d",
+          "sha256": "4df88b30ac012e91bfe4d3172134c62ef327a7c6605bbaa34e66c8fa0c82bc7a",
+          "sha1": "712135e5a3741118a4fd8b8046b1a9c1a858ef7b",
+          "md5": "8cb75cb9cb6053a600d85ce05623cee6"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../agora-android/1.0.0-rc.2/agora-android-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.calling",
+        "module": "agora-android",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../agora-android/1.0.0-rc.2/agora-android-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.calling",
+        "module": "agora-android",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../agora-iosarm64/1.0.0-rc.2/agora-iosarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.calling",
+        "module": "agora-iosarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../agora-iosarm64/1.0.0-rc.2/agora-iosarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.calling",
+        "module": "agora-iosarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../agora-iossimulatorarm64/1.0.0-rc.2/agora-iossimulatorarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.calling",
+        "module": "agora-iossimulatorarm64",
+        "version": "1.0.0-rc.2"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../agora-iossimulatorarm64/1.0.0-rc.2/agora-iossimulatorarm64-1.0.0-rc.2.module",
+        "group": "com.lokalapps.sdk.calling",
+        "module": "agora-iossimulatorarm64",
+        "version": "1.0.0-rc.2"
+      }
+    }
+  ]
+}

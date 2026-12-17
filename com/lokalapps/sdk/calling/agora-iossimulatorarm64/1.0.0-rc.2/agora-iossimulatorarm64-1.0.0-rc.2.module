@@ -1,0 +1,139 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../agora/1.0.0-rc.2/agora-1.0.0-rc.2.module",
+    "group": "com.lokalapps.sdk.calling",
+    "module": "agora",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "core",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "agora-iosSimulatorArm64Main-1.0.0-rc.2.klib",
+          "url": "agora-iossimulatorarm64-1.0.0-rc.2.klib",
+          "size": 279264,
+          "sha512": "63a3a6097b7d289ddd57f78359cccd19878a1af7e5fe1024a59e90b7befda1964cb5413d72cb314c624d8283c7312047354a88de2e96ebb69d80f18a2633c750",
+          "sha256": "03c414475dbf0349e6ce9a7b4e3e124b880c26429c79cef544ef6aa894a9e41f",
+          "sha1": "09b5cd206e5b587d116d16537655761c6ebe6276",
+          "md5": "aeecf3e3b63e01a9ca74e629bb420799"
+        },
+        {
+          "name": "agora-iosSimulatorArm64Cinterop-AgoraRtcKitMain-1.0.0-rc.2.klib",
+          "url": "agora-iossimulatorarm64-1.0.0-rc.2-cinterop-AgoraRtcKit.klib",
+          "size": 146473,
+          "sha512": "83334017234b853a78bb665295e62d3d9470129cd97ab4e8572443207a9fc0ea4289a6e028ac8549a7f34b199af920518011a11cfb7ea1aa55d9deaf47550131",
+          "sha256": "bba8cf94684ebf324e402641c82fd9be6db2e88af61fc51001c802d0cfdc8b2e",
+          "sha1": "bd59b24b1f7fb591922c25eed9b0701fdbe0b447",
+          "md5": "91f58574180f5054551513ae25bc24e1"
+        },
+        {
+          "name": "agora-iosSimulatorArm64Cinterop-AgoraRtmKitMain-1.0.0-rc.2.klib",
+          "url": "agora-iossimulatorarm64-1.0.0-rc.2-cinterop-AgoraRtmKit.klib",
+          "size": 32580,
+          "sha512": "a85a38e07df3a77f382f628f2a539e4d5e1064db1fb0eb865ecb7f02d63461f7c334b1df33adb3ad71e01eac4a4d39920d0a0ab3598912c9323fea4b4e99a6b9",
+          "sha256": "afd94d05ace9aa2a8338de69b64f36611bd8e4743abd2f9528f8d7d056ccbe0a",
+          "sha1": "4e9e5debe4ea0cfafe0e14d95ca9b34e7904d035",
+          "md5": "00003ad510be4e73718e24b23a9c6227"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "core",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "agora-iossimulatorarm64-1.0.0-rc.2-metadata.jar",
+          "url": "agora-iossimulatorarm64-1.0.0-rc.2-metadata.jar",
+          "size": 501384,
+          "sha512": "1d1035f416f327f943b362e48d52fd50802a0d995d0a6858c5bd78ed2632540572ec20659852255c43e2415a19d5e42325cf539d87698235dd470509b062b84a",
+          "sha256": "2a60faaefa3b394b619cd594c6191abde2d7c19cce52ea97986ded7d6c92f323",
+          "sha1": "ab86406542997e53afb87e60f4a849d49c5fb74f",
+          "md5": "33352a97c32944e9560678f24aaf46e6"
+        }
+      ]
+    }
+  ]
+}

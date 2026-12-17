@@ -1,0 +1,87 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.calling",
+    "module": "calling-plugin",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "calling-plugin-1.0.0-rc.2.jar",
+          "url": "calling-plugin-1.0.0-rc.2.jar",
+          "size": 14559,
+          "sha512": "36b9ffcdbb04bdfa313b53053680abbdbc70434ac5b3b5ba15e71fd570fc7b26d787c6d2a261173afdb0a1fa00286deb0b7f400a51c25cfe63b33a9646d00a3a",
+          "sha256": "d97972b5585f8dae321e66b7e9e83717f1d8999c510a74fab385e22cbe2528b0",
+          "sha1": "e2d6b1bb93bb952ac8e52bfd0d771424d44ec4a4",
+          "md5": "6d12da64f31df7fa10d9a93e7feaa872"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling.agora",
+          "module": "host-contributor",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "calling-plugin-1.0.0-rc.2.jar",
+          "url": "calling-plugin-1.0.0-rc.2.jar",
+          "size": 14559,
+          "sha512": "36b9ffcdbb04bdfa313b53053680abbdbc70434ac5b3b5ba15e71fd570fc7b26d787c6d2a261173afdb0a1fa00286deb0b7f400a51c25cfe63b33a9646d00a3a",
+          "sha256": "d97972b5585f8dae321e66b7e9e83717f1d8999c510a74fab385e22cbe2528b0",
+          "sha1": "e2d6b1bb93bb952ac8e52bfd0d771424d44ec4a4",
+          "md5": "6d12da64f31df7fa10d9a93e7feaa872"
+        }
+      ]
+    }
+  ]
+}

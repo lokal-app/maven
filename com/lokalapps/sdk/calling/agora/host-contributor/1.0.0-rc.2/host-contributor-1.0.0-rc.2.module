@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.calling.agora",
+    "module": "host-contributor",
+    "version": "1.0.0-rc.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "host-contributor-1.0.0-rc.2.jar",
+          "url": "host-contributor-1.0.0-rc.2.jar",
+          "size": 4107,
+          "sha512": "2245d1e3d43354438c30db85189d3218fa853672adc3682535c9b6a9e66a97664776dc5cd3df9c54561b8ad810d58e32c37ee747ab903b5078c2481edd813b88",
+          "sha256": "d3e0b165483bc34b4e89a375690ab34a68c3c34c1b612b717e53a2a22a246eef",
+          "sha1": "c40d0e382ec87ce2e296141562996da20874c216",
+          "md5": "bf0bcb18c57840197f4274241b2e8377"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-contributor-1.0.0-rc.2.jar",
+          "url": "host-contributor-1.0.0-rc.2.jar",
+          "size": 4107,
+          "sha512": "2245d1e3d43354438c30db85189d3218fa853672adc3682535c9b6a9e66a97664776dc5cd3df9c54561b8ad810d58e32c37ee747ab903b5078c2481edd813b88",
+          "sha256": "d3e0b165483bc34b4e89a375690ab34a68c3c34c1b612b717e53a2a22a246eef",
+          "sha1": "c40d0e382ec87ce2e296141562996da20874c216",
+          "md5": "bf0bcb18c57840197f4274241b2e8377"
+        }
+      ]
+    }
+  ]
+}
