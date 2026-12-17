@@ -1,0 +1,163 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core/1.0.0-rc.1/core-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.calling",
+    "module": "core",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core.aar",
+          "url": "core-android-1.0.0-rc.1.aar",
+          "size": 660947,
+          "sha512": "581f0c015825d6b02be739e35bd5779bab87109cff6b44db763b1a4de3a3314c28132690f8ad674a4cc68fcd13885ebc8fea766ba5c1ea5bf611f4cb40362ef1",
+          "sha256": "f16483d0a2bb946ea3c6dce6319b852e595e3c271df7e02bc482602ea5c33ca4",
+          "sha1": "90448ffa9452647a437390516de360efe9265a4f",
+          "md5": "a87d21cfea7d3b1f738db4ccd0cead94"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "androidx.startup",
+          "module": "startup-runtime",
+          "version": {
+            "requires": "1.2.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-process",
+          "version": {
+            "requires": "2.9.4"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.16.0"
+          }
+        },
+        {
+          "group": "androidx.media",
+          "module": "media",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.10.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions-microphone",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core.aar",
+          "url": "core-android-1.0.0-rc.1.aar",
+          "size": 660947,
+          "sha512": "581f0c015825d6b02be739e35bd5779bab87109cff6b44db763b1a4de3a3314c28132690f8ad674a4cc68fcd13885ebc8fea766ba5c1ea5bf611f4cb40362ef1",
+          "sha256": "f16483d0a2bb946ea3c6dce6319b852e595e3c271df7e02bc482602ea5c33ca4",
+          "sha1": "90448ffa9452647a437390516de360efe9265a4f",
+          "md5": "a87d21cfea7d3b1f738db4ccd0cead94"
+        }
+      ]
+    }
+  ]
+}

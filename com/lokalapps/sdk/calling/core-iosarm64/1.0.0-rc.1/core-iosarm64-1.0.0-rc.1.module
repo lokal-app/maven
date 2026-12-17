@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core/1.0.0-rc.1/core-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.calling",
+    "module": "core",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions-microphone",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-iosArm64Main-1.0.0-rc.1.klib",
+          "url": "core-iosarm64-1.0.0-rc.1.klib",
+          "size": 342205,
+          "sha512": "86dc3618e320676bd7740844bd072a3cb0cef4d68de636982f5671bb702db4e576063971b79a8cb1adc77b6e8d8005b9956e572e5ae4bb7a198dea59c4008f4b",
+          "sha256": "897b488370dfd7f830d58c71856f3f9bd3198c9fddd9255e109898d76a0cdbac",
+          "sha1": "00cf7239219f17c5a9f415bac4b802a82ebd35f1",
+          "md5": "62fdde4b76d6c65dbdcd192f8fdee814"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions-microphone",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-iosarm64-1.0.0-rc.1-metadata.jar",
+          "url": "core-iosarm64-1.0.0-rc.1-metadata.jar",
+          "size": 11407,
+          "sha512": "75ab013b9bc18491e603863abdd2c8aa68dbaff824828ed417857611a957a48749b8cbe2ca62f30b455bac069d66bf41737f1a351c08bc5fdd7c68d461f61bce",
+          "sha256": "f52e3765e4b67c2afe5e6ade1a133189382f2195b716d917ab58927f15a80dec",
+          "sha1": "2b5543332f5ef70a108ad227ff78f72d8c8d176f",
+          "md5": "70313ed805d2d145c0a4c53881c2d77f"
+        }
+      ]
+    }
+  ]
+}

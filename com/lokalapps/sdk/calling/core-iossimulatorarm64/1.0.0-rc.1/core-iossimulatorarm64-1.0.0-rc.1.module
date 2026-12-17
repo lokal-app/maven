@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core/1.0.0-rc.1/core-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.calling",
+    "module": "core",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions-microphone",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-iosSimulatorArm64Main-1.0.0-rc.1.klib",
+          "url": "core-iossimulatorarm64-1.0.0-rc.1.klib",
+          "size": 342271,
+          "sha512": "7b6708e5fd84ea655218d6c493ef2cc040983435f9c725b7d656cf4efdb6a8d58752264b893a07c33d126107bb6b0f781447844642d80045e60c69ca78561e21",
+          "sha256": "de748ed8c739e9672ef2dbdd4ac451ceb6403dded75c7b5cd1a8467a21fbd6b7",
+          "sha1": "5c56651d08562948a51ec06526afdebf3a6f7a40",
+          "md5": "c199b162f62c34aea46805c69fd80756"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-permissions-microphone",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-iossimulatorarm64-1.0.0-rc.1-metadata.jar",
+          "url": "core-iossimulatorarm64-1.0.0-rc.1-metadata.jar",
+          "size": 11407,
+          "sha512": "75ab013b9bc18491e603863abdd2c8aa68dbaff824828ed417857611a957a48749b8cbe2ca62f30b455bac069d66bf41737f1a351c08bc5fdd7c68d461f61bce",
+          "sha256": "f52e3765e4b67c2afe5e6ade1a133189382f2195b716d917ab58927f15a80dec",
+          "sha1": "2b5543332f5ef70a108ad227ff78f72d8c8d176f",
+          "md5": "70313ed805d2d145c0a4c53881c2d77f"
+        }
+      ]
+    }
+  ]
+}

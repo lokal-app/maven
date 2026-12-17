@@ -1,0 +1,139 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../agora/1.0.0-rc.1/agora-1.0.0-rc.1.module",
+    "group": "com.lokalapps.sdk.calling",
+    "module": "agora",
+    "version": "1.0.0-rc.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "core",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "agora-iosArm64Main-1.0.0-rc.1.klib",
+          "url": "agora-iosarm64-1.0.0-rc.1.klib",
+          "size": 279199,
+          "sha512": "64183e5b6415a531ecdc3a566b4920e5b7a25430f72415773d6f026b6a171ba6c3eb1fd53c4d5366f9b83e824f9ecfd7c87684936a29696235c8804fe0c23956",
+          "sha256": "19f7c2ff0fac8682fb0234de8b38149badd049da632fddfa4f5067dbf7194aae",
+          "sha1": "dffb385339d7929b8481780fdfd46f972699d791",
+          "md5": "708f3887d8e571ae9a505ab089ace9be"
+        },
+        {
+          "name": "agora-iosArm64Cinterop-AgoraRtcKitMain-1.0.0-rc.1.klib",
+          "url": "agora-iosarm64-1.0.0-rc.1-cinterop-AgoraRtcKit.klib",
+          "size": 145788,
+          "sha512": "3687426cf204a445c8909f030d7dbba6a6e63f94fca31ce589bf6644472a23d6ddc09dab739f9a7ce4d6109dbeff83aba75d924f000fe420f8c6b39aed1179e2",
+          "sha256": "1b2c25baf26e3c1a5422390c75eae369ff285260e72701f951450faaea8ff111",
+          "sha1": "aef33d65b7959301b5405b27af466e06cf89a9de",
+          "md5": "9516667e88dabcae1a009fb62a45f6aa"
+        },
+        {
+          "name": "agora-iosArm64Cinterop-AgoraRtmKitMain-1.0.0-rc.1.klib",
+          "url": "agora-iosarm64-1.0.0-rc.1-cinterop-AgoraRtmKit.klib",
+          "size": 32275,
+          "sha512": "4a216d337d991a1be913761b38e1591ab23a7a09553b37e6b62b89e2841d2470c3144d3ab358682545db0f097f04cbb17e3bb2b1dc620062477408fb32f056d5",
+          "sha256": "9a802918a8778985df7faaba76d6af18a339dfda3b2f2478f271159490c97722",
+          "sha1": "f616ea962160b2779208f8209ef42b769d5d02e1",
+          "md5": "7b48a94a9275fd5b82b42fe0998a018c"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.calling",
+          "module": "core",
+          "version": {
+            "requires": "1.0.0-rc.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "agora-iosarm64-1.0.0-rc.1-metadata.jar",
+          "url": "agora-iosarm64-1.0.0-rc.1-metadata.jar",
+          "size": 501087,
+          "sha512": "7c29c8c65e0cb09d5178faa66fe4798d65b49ff810f30b10260cb3302c10b4a5a71b5cc7d9a4d4bf95b1a9110df25ca555eb0ba6fe486f1c66e654f8e210ff9c",
+          "sha256": "37d8e70b7a6b9471f9ae903c0f4b68cca89431f0ba16b47ad436b28368b4115b",
+          "sha1": "01769a049e4c464f4b38ac562875514374a9c669",
+          "md5": "f21cfbdbde0403583887f92fb47ddedd"
+        }
+      ]
+    }
+  ]
+}
