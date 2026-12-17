@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-app/1.0.0-rc.7/core-app-1.0.0-rc.7.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-app",
+    "version": "1.0.0-rc.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.startup",
+          "module": "startup-runtime",
+          "version": {
+            "requires": "1.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-app.aar",
+          "url": "core-app-android-1.0.0-rc.7.aar",
+          "size": 33120,
+          "sha512": "1541c1d4d0278a414d4106f7c41d031c6bcbe5f3c18875ac29f71633a765fdfd65ded8395de4d66e2e8cda3a8ddba697e9f0f7dfd32fcaa87ee991d765d83904",
+          "sha256": "129b3036907178846574adaa93bac76944b981cfb2d09a6c8a2c4a4a5c0b59b2",
+          "sha1": "761154f289d5ef043bc8034957bd9881123bee5a",
+          "md5": "c19d762393f9ddcdd511d3c3aa92b133"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.startup",
+          "module": "startup-runtime",
+          "version": {
+            "requires": "1.2.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.10.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-app.aar",
+          "url": "core-app-android-1.0.0-rc.7.aar",
+          "size": 33120,
+          "sha512": "1541c1d4d0278a414d4106f7c41d031c6bcbe5f3c18875ac29f71633a765fdfd65ded8395de4d66e2e8cda3a8ddba697e9f0f7dfd32fcaa87ee991d765d83904",
+          "sha256": "129b3036907178846574adaa93bac76944b981cfb2d09a6c8a2c4a4a5c0b59b2",
+          "sha1": "761154f289d5ef043bc8034957bd9881123bee5a",
+          "md5": "c19d762393f9ddcdd511d3c3aa92b133"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-app-android-1.0.0-rc.7-sources.jar",
+          "url": "core-app-android-1.0.0-rc.7-sources.jar",
+          "size": 12076,
+          "sha512": "b4ae3bff463d930c724e322cd1147aafd7f05ab407e3c80e0fcf5b06694c09e3eeb2f7fc4e78752c16bd67a336bfd7ca83d0304e150ea40c46fbe7ca7af64be6",
+          "sha256": "a2b217c35d95854a146a67249624f3e95f2a33325a2f00dff20fc10d165cd179",
+          "sha1": "cb1bff7e714c2975e8506194567a9c1e499e2745",
+          "md5": "2546679d0734bedce4bde1deda165ec0"
+        }
+      ]
+    }
+  ]
+}

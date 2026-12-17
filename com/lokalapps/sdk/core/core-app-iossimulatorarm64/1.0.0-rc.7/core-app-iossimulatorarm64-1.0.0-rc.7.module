@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-app/1.0.0-rc.7/core-app-1.0.0-rc.7.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-app",
+    "version": "1.0.0-rc.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-app-iosSimulatorArm64Main-1.0.0-rc.7.klib",
+          "url": "core-app-iossimulatorarm64-1.0.0-rc.7.klib",
+          "size": 11226,
+          "sha512": "b21bf3fb933c54c56ae71766253673930fe000554a96f35b3846588dad5c8b77822096ded54c56db8a6f575af8e8590bbc848c8f5cee2d0f052a75c101a136ab",
+          "sha256": "7cbca6db4fb6c183884d40bed3272cdc6b34d6e357f3596b325cf0912918c5bf",
+          "sha1": "d63176e5db841ae3017010403c99dde093259b96",
+          "md5": "64d77493c6ef83e4f290bb97ff2ce308"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-app-iossimulatorarm64-1.0.0-rc.7-sources.jar",
+          "url": "core-app-iossimulatorarm64-1.0.0-rc.7-sources.jar",
+          "size": 4845,
+          "sha512": "4c4e2308d8e66a2bcaf0255b843192652382a5fcbf3cc42dead92f8db8b5393655197f61eea4fb7d7e2d8327ee7be369dd87009972f0139532e1bf775e463889",
+          "sha256": "6e9b0b74fd95122db21973d2ce37af2fa2a14d752a43cf2be9dbc69d12f578e5",
+          "sha1": "5ad5ea53ecca95728ceb8e9bf84fb7cdbc915af7",
+          "md5": "2f200f598d0ea123bf1a4d2f343ad0f9"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-app-iossimulatorarm64-1.0.0-rc.7-metadata.jar",
+          "url": "core-app-iossimulatorarm64-1.0.0-rc.7-metadata.jar",
+          "size": 4063,
+          "sha512": "ccdc6259bcd1861a09d14c210fd017a4728cc6c020f99c778792dce0b41e2f040051ded751eb30b4545da1df425bc2b3233aaa3f8a7e93b391305dcb01b0a350",
+          "sha256": "f693bf6130d7bc377b8073f854d4363f0427100ca6a4985f6ee58b3ce20e2650",
+          "sha1": "2747b2042afe3e48c49da9f6994379ce0d916fae",
+          "md5": "05150b3dd3a974cfd69bbf4aa37c25b7"
+        }
+      ]
+    }
+  ]
+}

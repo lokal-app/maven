@@ -1,0 +1,226 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-app",
+    "version": "1.0.0-rc.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-app-metadata-1.0.0-rc.7.jar",
+          "url": "core-app-1.0.0-rc.7.jar",
+          "size": 2723,
+          "sha512": "be05251a672062e3bca63162dc9fd5c130f5afff9a557f3648f8f523f5be21ffdddc8433c079609b3911ea7a34369fcb236029ee0a187bf2d2ac2f30e65d9844",
+          "sha256": "cc6a5b640163faf18656e52b01ecbda2db3f9c9e2b3ac2656f25a36161086dfc",
+          "sha1": "1fbc498f0b07fc9feb0378105001e25426d52175",
+          "md5": "88d2a420400928fbffcc0b126b63d405"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "core-app-kotlin-1.0.0-rc.7-sources.jar",
+          "url": "core-app-1.0.0-rc.7-sources.jar",
+          "size": 4845,
+          "sha512": "59df6e5bbd46645074cda6ab785277522a2f13e7ec0d8f6d278f1db022d57fa741eec21b38cad43ff147e54e2c7d86d34a9a5771469a8c7c347d53d8b2aa962b",
+          "sha256": "9e08b8f39783a59a890875ad459e64d43fe9eb88787026e8686dfc00f24af971",
+          "sha1": "000f5473ad3d5e1a9b050b637cf0cc61a968c30f",
+          "md5": "000f773e0b0bb6079f8e238a4118f333"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-app-android/1.0.0-rc.7/core-app-android-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-android",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-app-android/1.0.0-rc.7/core-app-android-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-android",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../core-app-android/1.0.0-rc.7/core-app-android-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-android",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-app-iosarm64/1.0.0-rc.7/core-app-iosarm64-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-iosarm64",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-app-iosarm64/1.0.0-rc.7/core-app-iosarm64-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-iosarm64",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-app-iosarm64/1.0.0-rc.7/core-app-iosarm64-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-iosarm64",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-app-iossimulatorarm64/1.0.0-rc.7/core-app-iossimulatorarm64-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-iossimulatorarm64",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-app-iossimulatorarm64/1.0.0-rc.7/core-app-iossimulatorarm64-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-iossimulatorarm64",
+        "version": "1.0.0-rc.7"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../core-app-iossimulatorarm64/1.0.0-rc.7/core-app-iossimulatorarm64-1.0.0-rc.7.module",
+        "group": "com.lokalapps.sdk.core",
+        "module": "core-app-iossimulatorarm64",
+        "version": "1.0.0-rc.7"
+      }
+    }
+  ]
+}
