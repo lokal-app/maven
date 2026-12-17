@@ -1,0 +1,171 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "razorpay-customui",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-customui-metadata-1.0.0-rc.4.jar",
+          "url": "razorpay-customui-1.0.0-rc.4.jar",
+          "size": 6192,
+          "sha512": "b571808f8b13f3682c467c35d24c031c9a31bf5a118a790ac13597ab8b459b4976cc3cf4566ddfec43e7b6b5bb63ed885b630329df8223100308cdcaf4fa35e3",
+          "sha256": "61805dec55bd01579751d203bab11f6a450ab5b366ec04264463ca057b6ec0fd",
+          "sha1": "266d4548bd138e473cf1a6c7750185aa550b95b1",
+          "md5": "5f504284236c67beb740b9ff194926b8"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../razorpay-customui-android/1.0.0-rc.4/razorpay-customui-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "razorpay-customui-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../razorpay-customui-android/1.0.0-rc.4/razorpay-customui-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "razorpay-customui-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../razorpay-customui-iosarm64/1.0.0-rc.4/razorpay-customui-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "razorpay-customui-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../razorpay-customui-iosarm64/1.0.0-rc.4/razorpay-customui-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "razorpay-customui-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../razorpay-customui-iossimulatorarm64/1.0.0-rc.4/razorpay-customui-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "razorpay-customui-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../razorpay-customui-iossimulatorarm64/1.0.0-rc.4/razorpay-customui-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "razorpay-customui-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    }
+  ]
+}

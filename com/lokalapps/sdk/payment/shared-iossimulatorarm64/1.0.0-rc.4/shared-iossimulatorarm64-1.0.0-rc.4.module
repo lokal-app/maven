@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../shared/1.0.0-rc.4/shared-1.0.0-rc.4.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "shared",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared-iosSimulatorArm64Main-1.0.0-rc.4.klib",
+          "url": "shared-iossimulatorarm64-1.0.0-rc.4.klib",
+          "size": 99229,
+          "sha512": "7f0f53b759e4dbbf2fcf2e61ab9d60c7450e14008325ca741847ee9ad0ab2b1aa62738f3800f8045753d2a6f4a85423022f69f4cc29e6fcb1a1229741685f95d",
+          "sha256": "22c554db8ebc1e2382efe4bc6f491c4d00b4aab37775dc457a2a84ee00758b65",
+          "sha1": "622bb28dbac58f0665869e5ace43e8429e4d25d8",
+          "md5": "2ea0dbe35f56caa7fbea29394d61c3c6"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared-iossimulatorarm64-1.0.0-rc.4-metadata.jar",
+          "url": "shared-iossimulatorarm64-1.0.0-rc.4-metadata.jar",
+          "size": 5176,
+          "sha512": "4838659537a297aa3fcf9fa4f991066cc98fa76eb87888d41ecc9a6a83e71fd3194dff435d4cf7a8380828c0f660962e49100f62a4c206d89794041bf232b10d",
+          "sha256": "6f5dbdca579b81b801562382c4493e52a0270355d63fe1fe67310ab648277067",
+          "sha1": "6dbc771cc5f9c4e38791bc07282c95fc59502392",
+          "md5": "03e3d41a8fd82b92aca969b7e08c25e4"
+        }
+      ]
+    }
+  ]
+}

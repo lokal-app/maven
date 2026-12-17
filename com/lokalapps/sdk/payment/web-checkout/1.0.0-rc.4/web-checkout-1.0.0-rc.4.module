@@ -1,0 +1,178 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "web-checkout",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "webview",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "web-checkout-metadata-1.0.0-rc.4.jar",
+          "url": "web-checkout-1.0.0-rc.4.jar",
+          "size": 6414,
+          "sha512": "77d370c268946970b47906b8bae2a7c1b4a8174c6058683a0ae0587a1068b7d2f8f22ab9440a02c8902d640a2cf209940f975488880c10a18733097128ae7813",
+          "sha256": "37c8c7152dfa27e29521df88e1fc95620cd4ce8970e579ece7de68fc586da708",
+          "sha1": "2413a326731b60e8ddf600ad25618dde06d1c88f",
+          "md5": "c3fc435d3fee93dc8b21f8dff5d21ed5"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../web-checkout-android/1.0.0-rc.4/web-checkout-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "web-checkout-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../web-checkout-android/1.0.0-rc.4/web-checkout-android-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "web-checkout-android",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../web-checkout-iosarm64/1.0.0-rc.4/web-checkout-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "web-checkout-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../web-checkout-iosarm64/1.0.0-rc.4/web-checkout-iosarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "web-checkout-iosarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../web-checkout-iossimulatorarm64/1.0.0-rc.4/web-checkout-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "web-checkout-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../web-checkout-iossimulatorarm64/1.0.0-rc.4/web-checkout-iossimulatorarm64-1.0.0-rc.4.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "web-checkout-iossimulatorarm64",
+        "version": "1.0.0-rc.4"
+      }
+    }
+  ]
+}

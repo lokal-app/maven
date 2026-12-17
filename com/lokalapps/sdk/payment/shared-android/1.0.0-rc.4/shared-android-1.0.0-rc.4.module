@@ -1,0 +1,128 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../shared/1.0.0-rc.4/shared-1.0.0-rc.4.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "shared",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared.aar",
+          "url": "shared-android-1.0.0-rc.4.aar",
+          "size": 138320,
+          "sha512": "7f477a6918da5c956c8c03156e5eaf0c4cb60fe3aa69cbfb720c83fc14368a99cea4156ba6c77b9152b19283151de8e42b2ada52fa6ea8a760d57d395799ea70",
+          "sha256": "d0b52b9e0713305303e42622b360712b2d7e5cfe552cccbe3fe09f173779f28c",
+          "sha1": "d89f6f32bec86d092bd1c8d38d22785251a56c66",
+          "md5": "4435caedb536a295211f226603f4b3c4"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shared.aar",
+          "url": "shared-android-1.0.0-rc.4.aar",
+          "size": 138320,
+          "sha512": "7f477a6918da5c956c8c03156e5eaf0c4cb60fe3aa69cbfb720c83fc14368a99cea4156ba6c77b9152b19283151de8e42b2ada52fa6ea8a760d57d395799ea70",
+          "sha256": "d0b52b9e0713305303e42622b360712b2d7e5cfe552cccbe3fe09f173779f28c",
+          "sha1": "d89f6f32bec86d092bd1c8d38d22785251a56c66",
+          "md5": "4435caedb536a295211f226603f4b3c4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../webview/1.0.0-rc.4/webview-1.0.0-rc.4.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "webview",
+    "version": "1.0.0-rc.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "webview.aar",
+          "url": "webview-android-1.0.0-rc.4.aar",
+          "size": 47791,
+          "sha512": "db8ae2f0185fa566376f4bd0868757162316400205ec244a848ed470940bcddfc9386913c9179d3cb43db10a0f4dcbafee7bdc6c95b8c023411590eda671fc5b",
+          "sha256": "8534371073b34a47f76223b5f8399b5365538b7805adc179aba40615081a28dd",
+          "sha1": "cddbf94986cf1cb12d5a53cbad202011d519c516",
+          "md5": "430c0b4ad3c6c873a99b03e291333e4b"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.4"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.15.0"
+          }
+        },
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "androidx.webkit",
+          "module": "webkit",
+          "version": {
+            "requires": "1.16.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "webview.aar",
+          "url": "webview-android-1.0.0-rc.4.aar",
+          "size": 47791,
+          "sha512": "db8ae2f0185fa566376f4bd0868757162316400205ec244a848ed470940bcddfc9386913c9179d3cb43db10a0f4dcbafee7bdc6c95b8c023411590eda671fc5b",
+          "sha256": "8534371073b34a47f76223b5f8399b5365538b7805adc179aba40615081a28dd",
+          "sha1": "cddbf94986cf1cb12d5a53cbad202011d519c516",
+          "md5": "430c0b4ad3c6c873a99b03e291333e4b"
+        }
+      ]
+    }
+  ]
+}
