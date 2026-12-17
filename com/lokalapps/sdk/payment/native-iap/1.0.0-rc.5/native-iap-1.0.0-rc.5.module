@@ -1,0 +1,171 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "native-iap",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "native-iap-metadata-1.0.0-rc.5.jar",
+          "url": "native-iap-1.0.0-rc.5.jar",
+          "size": 5895,
+          "sha512": "949102662bda9ab8777124da9756d946bee0977d3ce580e86444fe7cdf71ae1b9aa8e6ef12d37221c0eeac36524cfca36f4f6b008cfc36f089f50948d5265904",
+          "sha256": "c11b2a31e1c76ed1245e2292c8c90cd58968aa578048ce4bcb34f5cb805ea859",
+          "sha1": "26bdbf3e5037e6affc19e6a41859fd5dde6c4302",
+          "md5": "caab401a5de9fc4e2274e2efa001b4ab"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../native-iap-android/1.0.0-rc.5/native-iap-android-1.0.0-rc.5.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "native-iap-android",
+        "version": "1.0.0-rc.5"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../native-iap-android/1.0.0-rc.5/native-iap-android-1.0.0-rc.5.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "native-iap-android",
+        "version": "1.0.0-rc.5"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../native-iap-iosarm64/1.0.0-rc.5/native-iap-iosarm64-1.0.0-rc.5.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "native-iap-iosarm64",
+        "version": "1.0.0-rc.5"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../native-iap-iosarm64/1.0.0-rc.5/native-iap-iosarm64-1.0.0-rc.5.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "native-iap-iosarm64",
+        "version": "1.0.0-rc.5"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../native-iap-iossimulatorarm64/1.0.0-rc.5/native-iap-iossimulatorarm64-1.0.0-rc.5.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "native-iap-iossimulatorarm64",
+        "version": "1.0.0-rc.5"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../native-iap-iossimulatorarm64/1.0.0-rc.5/native-iap-iossimulatorarm64-1.0.0-rc.5.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "native-iap-iossimulatorarm64",
+        "version": "1.0.0-rc.5"
+      }
+    }
+  ]
+}

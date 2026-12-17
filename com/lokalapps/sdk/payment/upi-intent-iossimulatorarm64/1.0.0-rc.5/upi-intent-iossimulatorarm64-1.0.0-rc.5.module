@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../upi-intent/1.0.0-rc.5/upi-intent-1.0.0-rc.5.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "upi-intent",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent-iosSimulatorArm64Main-1.0.0-rc.5.klib",
+          "url": "upi-intent-iossimulatorarm64-1.0.0-rc.5.klib",
+          "size": 73872,
+          "sha512": "49311b582678ec063fbec98baf097c0246425cd7c878fe2b7a1d13e30a3d1cbe78fdf16944eb80b61548087b96c6ac6941faccd9784e28fe0864eaa454d7e78f",
+          "sha256": "53378d5cf8a4722c1f5e781fe8d237af9ba03865887774eab20469d0e96034d0",
+          "sha1": "b2ab3e6f9b128594cb68dbad1524470362445c74",
+          "md5": "1f02564a78648acf98db851bcd127f31"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "url": "upi-intent-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "size": 7132,
+          "sha512": "0b4dc3594624cc504ffcb45fe780fe89c9242bc99939f0480d951110c6fbcb1e2aedebf9f24b5d64ddbc8b1f9aa1cf655189097cbd763a1aebb9cc3e3a64af32",
+          "sha256": "d0a88da32358ea90f7a559ad265f0dced5ab4822aa222b55b4244f7fce30bd4d",
+          "sha1": "7c7d57f5addfe74e5650e0f86e6fd3be8a82c2e8",
+          "md5": "96f0b1864de57b770bfafc998c1ecf7e"
+        }
+      ]
+    }
+  ]
+}

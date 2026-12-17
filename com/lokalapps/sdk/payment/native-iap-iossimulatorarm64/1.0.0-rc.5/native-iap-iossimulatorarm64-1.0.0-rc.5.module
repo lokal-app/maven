@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../native-iap/1.0.0-rc.5/native-iap-1.0.0-rc.5.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "native-iap",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "native-iap-iosSimulatorArm64Main-1.0.0-rc.5.klib",
+          "url": "native-iap-iossimulatorarm64-1.0.0-rc.5.klib",
+          "size": 34506,
+          "sha512": "a699aa04f3338be68fc9cbb35908683552ac2eafebe4f566eb70923f49b5ee6ff0d349a1205b5e8eef4206a29314f496e9577e91aec19edb2d716ff6cee826e9",
+          "sha256": "8ea5ae678528d40c0547ba478a2155d113d57058636e7bf19f33860a70ffd593",
+          "sha1": "eb5b8c44eff6de9674ae2696212dcc89e832fb16",
+          "md5": "eb022a3cb2347ddcd87b84aa631335f2"
+        },
+        {
+          "name": "native-iap-iosSimulatorArm64Cinterop-NativeIapBridgeMain-1.0.0-rc.5.klib",
+          "url": "native-iap-iossimulatorarm64-1.0.0-rc.5-cinterop-NativeIapBridge.klib",
+          "size": 6886,
+          "sha512": "ce1d55ef8696c034ae5b3b237e821267e33e549660c9071469ca8a22f94286a3b6d8f777b75991159a9519dd5766532095690b0884c11a980d185010da38df2c",
+          "sha256": "c8a509582be971e8050634f764046942ce6eccb8609835e0da6add73b6c62804",
+          "sha1": "25951ce4e17d6bbea277ebbf183160d53a05827b",
+          "md5": "45b322c1017ff851c7624ffa14564aaf"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "native-iap-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "url": "native-iap-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "size": 24313,
+          "sha512": "d2b6995759fbccd8c32ef4c74ae58a4e4d1452712af2a0d48eded8724ae7ee3c7c7ec82e6c209a5e0a9a770e28a434d8fb8fc614d6f0c3364b86399cf3abc523",
+          "sha256": "9f67e44eb63d9e5485492b3106c1c754540b69a97bf543c5ba49e73aa7f93306",
+          "sha1": "d498c9ba65935263714092c78507b04139818f60",
+          "md5": "a676530eca06a9b974a5f807716d316e"
+        }
+      ]
+    }
+  ]
+}

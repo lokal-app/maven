@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../juspay/1.0.0-rc.5/juspay-1.0.0-rc.5.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "juspay",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "juspay-iosSimulatorArm64Main-1.0.0-rc.5.klib",
+          "url": "juspay-iossimulatorarm64-1.0.0-rc.5.klib",
+          "size": 51779,
+          "sha512": "7e9d5fbca29a6d471d9282264a0f99e32842a4d14d939c2962184f1c7232de12c215897b29537dffea61fa193c18b151d289da76e909de743dd3dce3b629088e",
+          "sha256": "a9cd77db5f4e8f482c68d5c767b85587c7fb91bd0f598c2843b1d6ae4e132b37",
+          "sha1": "ff463af7167202ded25c5aaf91324bf2b1a7a5ca",
+          "md5": "3219734fb626f1b2ee409b87a445f11d"
+        },
+        {
+          "name": "juspay-iosSimulatorArm64Cinterop-HyperSDKMain-1.0.0-rc.5.klib",
+          "url": "juspay-iossimulatorarm64-1.0.0-rc.5-cinterop-HyperSDK.klib",
+          "size": 22517,
+          "sha512": "e6cdada3e00a8503ca009006cdf1a1b201a59087973d5cda45e55da95617d50151d859229d05deacf69c1bb577c9f25f03a18b62b7ba274fd2a87d2d53fb72bf",
+          "sha256": "21274a6af8336410ccf932fb968375ae7bd16fea9243cb308661c4fc21f30658",
+          "sha1": "a999d011cc317d05d6a65daa6e7398135417ed25",
+          "md5": "2157ce6afb64f2b6301811de201d513d"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "juspay-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "url": "juspay-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "size": 45982,
+          "sha512": "9655d09add92b7d6834436c9ed55cb458966b6d5e8d0458982b8403c4f77717fc1ef1cb37ad47f8e4a91a3fa7719f0ae6a12658d8278d49897ff86f3ede69fa1",
+          "sha256": "fb21bb86254546b837cae87a42c392898f177a1f0281cab1a47d2520ae4c40d9",
+          "sha1": "57c5256610adfc6549ac6b0ea2020e5a677cd719",
+          "md5": "a65ee959a761750b9224952d04a467ca"
+        }
+      ]
+    }
+  ]
+}

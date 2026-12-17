@@ -1,0 +1,135 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../razorpay-customui/1.0.0-rc.5/razorpay-customui-1.0.0-rc.5.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "razorpay-customui",
+    "version": "1.0.0-rc.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-customui-iosSimulatorArm64Main-1.0.0-rc.5.klib",
+          "url": "razorpay-customui-iossimulatorarm64-1.0.0-rc.5.klib",
+          "size": 22847,
+          "sha512": "c1ddc36e762063d1589072bdb292db1d71ac0c041405fa4de4da42112aac64a7682c7bb7fd14998c4a3acb169837239a8a27c22c1c5ccad9ff3fedfb097acf03",
+          "sha256": "50eb52dafb5060dba525bda2f5bb83792bc4b65e52fa27ccaee777b740797f9d",
+          "sha1": "9c71ab82dfc8adb22d1c1f8c2363c840c3523eb2",
+          "md5": "c916bdd8e18daaef384d9f4adace84f8"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.7"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-customui-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "url": "razorpay-customui-iossimulatorarm64-1.0.0-rc.5-metadata.jar",
+          "size": 2931,
+          "sha512": "5ac69d8faa63e1e35c664fecffe856cb21649d7a3e15518856dd119cfa20664657e397a5c62a1ccfd49d8e6a672f4e527b847a6e706b353646ed4291738975ba",
+          "sha256": "993bb8327a7b4370a96729ca901ec0a86481e1736262a882e6214d3ece89bec0",
+          "sha1": "9b0c50855ef39f2e563e0586bccf028e0ffb78e1",
+          "md5": "2e995d03c53745e243bdf1a51b2c24f4"
+        }
+      ]
+    }
+  ]
+}
