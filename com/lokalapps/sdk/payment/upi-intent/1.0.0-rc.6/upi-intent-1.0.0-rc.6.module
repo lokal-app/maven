@@ -1,0 +1,171 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "upi-intent",
+    "version": "1.0.0-rc.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.8"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "upi-intent-metadata-1.0.0-rc.6.jar",
+          "url": "upi-intent-1.0.0-rc.6.jar",
+          "size": 7688,
+          "sha512": "b9e0f34616209037a352ff704a0f4a1c12c1adb19f0a3956afa954662918484abec23ede97c2f1c5576b5dcd223503658879fc86985a84a758c88687e996a631",
+          "sha256": "c0ef5ae2628327c6dde2948d79da11239cc61e71b204e8f4da20125956c845da",
+          "sha1": "0fa7dfdbc4fd558c90cb87224837cb1c993ee361",
+          "md5": "68f38453dbd338f5613c2235ef4770e5"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../upi-intent-android/1.0.0-rc.6/upi-intent-android-1.0.0-rc.6.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "upi-intent-android",
+        "version": "1.0.0-rc.6"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../upi-intent-android/1.0.0-rc.6/upi-intent-android-1.0.0-rc.6.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "upi-intent-android",
+        "version": "1.0.0-rc.6"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../upi-intent-iosarm64/1.0.0-rc.6/upi-intent-iosarm64-1.0.0-rc.6.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "upi-intent-iosarm64",
+        "version": "1.0.0-rc.6"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../upi-intent-iosarm64/1.0.0-rc.6/upi-intent-iosarm64-1.0.0-rc.6.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "upi-intent-iosarm64",
+        "version": "1.0.0-rc.6"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../upi-intent-iossimulatorarm64/1.0.0-rc.6/upi-intent-iossimulatorarm64-1.0.0-rc.6.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "upi-intent-iossimulatorarm64",
+        "version": "1.0.0-rc.6"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../upi-intent-iossimulatorarm64/1.0.0-rc.6/upi-intent-iossimulatorarm64-1.0.0-rc.6.module",
+        "group": "com.lokalapps.sdk.payment",
+        "module": "upi-intent-iossimulatorarm64",
+        "version": "1.0.0-rc.6"
+      }
+    }
+  ]
+}

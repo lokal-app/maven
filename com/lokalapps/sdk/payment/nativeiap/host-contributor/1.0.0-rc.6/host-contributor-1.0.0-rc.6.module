@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment.nativeiap",
+    "module": "host-contributor",
+    "version": "1.0.0-rc.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-contributor-1.0.0-rc.6.jar",
+          "url": "host-contributor-1.0.0-rc.6.jar",
+          "size": 9415,
+          "sha512": "73de85b95c4ed473dc08eef90db112e2485e7087c8601b4791aa6d79f41e44d70a74f94823b1e8524d65af3d222c4c3d36af287b62b068738774bd5f68268a8d",
+          "sha256": "9f289815d032563fcc3e9de52a299b203335f6212d139709a6336795d67624ec",
+          "sha1": "f8774dc1f985bdfd7b4f85d056ddc6e8ce623a49",
+          "md5": "327d499ed760cfcb5aa140ff600f442d"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "host-contributor-1.0.0-rc.6.jar",
+          "url": "host-contributor-1.0.0-rc.6.jar",
+          "size": 9415,
+          "sha512": "73de85b95c4ed473dc08eef90db112e2485e7087c8601b4791aa6d79f41e44d70a74f94823b1e8524d65af3d222c4c3d36af287b62b068738774bd5f68268a8d",
+          "sha256": "9f289815d032563fcc3e9de52a299b203335f6212d139709a6336795d67624ec",
+          "sha1": "f8774dc1f985bdfd7b4f85d056ddc6e8ce623a49",
+          "md5": "327d499ed760cfcb5aa140ff600f442d"
+        }
+      ]
+    }
+  ]
+}

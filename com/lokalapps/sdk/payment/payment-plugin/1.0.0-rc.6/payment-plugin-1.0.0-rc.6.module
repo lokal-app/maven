@@ -1,0 +1,131 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.payment",
+    "module": "payment-plugin",
+    "version": "1.0.0-rc.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "payment-plugin-1.0.0-rc.6.jar",
+          "url": "payment-plugin-1.0.0-rc.6.jar",
+          "size": 19945,
+          "sha512": "af8e39cd3ae180217ed3627fdaf16ac747a59b7ac5ba44325f0af0cdea5768b81f724d54e84026272e8f824bd4b3b44bc4fb59739e59fa4d95c10c8fac9150c5",
+          "sha256": "9872353ba01cff1628ea618d08e6e5747734cb3db7d7df0f6a88aaf087590696",
+          "sha1": "288d7a579c0b3be4266b3f2f716204278b1fd980",
+          "md5": "4f0c753e168bf2f12a9ac9099bedc732"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "settings-contributor",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment.razorpay",
+          "module": "host-contributor",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment.nativeiap",
+          "module": "host-contributor",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment.juspay",
+          "module": "host-contributor",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment.juspay",
+          "module": "host-android-contributor",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "payment-plugin-1.0.0-rc.6.jar",
+          "url": "payment-plugin-1.0.0-rc.6.jar",
+          "size": 19945,
+          "sha512": "af8e39cd3ae180217ed3627fdaf16ac747a59b7ac5ba44325f0af0cdea5768b81f724d54e84026272e8f824bd4b3b44bc4fb59739e59fa4d95c10c8fac9150c5",
+          "sha256": "9872353ba01cff1628ea618d08e6e5747734cb3db7d7df0f6a88aaf087590696",
+          "sha1": "288d7a579c0b3be4266b3f2f716204278b1fd980",
+          "md5": "4f0c753e168bf2f12a9ac9099bedc732"
+        }
+      ]
+    }
+  ]
+}

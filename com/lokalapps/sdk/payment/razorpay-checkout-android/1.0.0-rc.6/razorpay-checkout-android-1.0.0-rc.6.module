@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../razorpay-checkout/1.0.0-rc.6/razorpay-checkout-1.0.0-rc.6.module",
+    "group": "com.lokalapps.sdk.payment",
+    "module": "razorpay-checkout",
+    "version": "1.0.0-rc.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.8"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-checkout.aar",
+          "url": "razorpay-checkout-android-1.0.0-rc.6.aar",
+          "size": 34575,
+          "sha512": "fa5ae015dd96b3056f284016aae5d2a45d93261134b653d03989e9c72e37df602d8216bba3ba1fb519cda614232b1b22252c316c9a50265f4e3675a7382605fe",
+          "sha256": "47b1386f6c21339808e51ac89ea598200394d65d11ec283545d27c44138c36a5",
+          "sha1": "24c6ba5649d5f0fa0c170e5288ec8b690288062d",
+          "md5": "c7ba0120d871e3f1f313c1f34abbaeab"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-runtime",
+          "version": {
+            "requires": "1.0.0-rc.8"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.payment",
+          "module": "shared",
+          "version": {
+            "requires": "1.0.0-rc.6"
+          }
+        },
+        {
+          "group": "com.razorpay",
+          "module": "checkout",
+          "version": {
+            "requires": "1.6.41"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "razorpay-checkout.aar",
+          "url": "razorpay-checkout-android-1.0.0-rc.6.aar",
+          "size": 34575,
+          "sha512": "fa5ae015dd96b3056f284016aae5d2a45d93261134b653d03989e9c72e37df602d8216bba3ba1fb519cda614232b1b22252c316c9a50265f4e3675a7382605fe",
+          "sha256": "47b1386f6c21339808e51ac89ea598200394d65d11ec283545d27c44138c36a5",
+          "sha1": "24c6ba5649d5f0fa0c170e5288ec8b690288062d",
+          "md5": "c7ba0120d871e3f1f313c1f34abbaeab"
+        }
+      ]
+    }
+  ]
+}
