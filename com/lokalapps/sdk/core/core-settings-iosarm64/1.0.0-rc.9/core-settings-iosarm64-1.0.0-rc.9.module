@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-settings/1.0.0-rc.9/core-settings-1.0.0-rc.9.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-settings",
+    "version": "1.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-settings-iosArm64Main-1.0.0-rc.9.klib",
+          "url": "core-settings-iosarm64-1.0.0-rc.9.klib",
+          "size": 72954,
+          "sha512": "d35003bb9f220cd1deedf8991bcf1ccd5ab76e28128571fd6aa3c3b7e5c02ecdacf2ce579c6d72639d4ac1e4d9de6a2ecf91feea7d51e272dc34c8b679556c68",
+          "sha256": "0df46a842c4804cacfa476a15741546aec44d00d5814e424dc8b34d328fe77b2",
+          "sha1": "059076ad493b2e6f6e6e610ad86ff04214a18b7b",
+          "md5": "7c0b0fe77b1721c52b57e53d5c187665"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-settings-iosarm64-1.0.0-rc.9-sources.jar",
+          "url": "core-settings-iosarm64-1.0.0-rc.9-sources.jar",
+          "size": 20296,
+          "sha512": "5de723c57b5c3ea83f361a41cfeb2a95ed4b9a641477b99a1e26300d347b5b1c2322cd12a8d1f930ce726becc8bc628dadbca76c64c1af38c0e5db4862c919a5",
+          "sha256": "6f5583733ca4972dcfeb0edddff56a60814139648e81fbe99c45fe94d2b4d299",
+          "sha1": "561e2241fe8baa4d164b151527680a03343b1962",
+          "md5": "42426f549438f7ba90d235b00a4c23b2"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-settings-iosarm64-1.0.0-rc.9-metadata.jar",
+          "url": "core-settings-iosarm64-1.0.0-rc.9-metadata.jar",
+          "size": 6819,
+          "sha512": "f11c3df7d15b5e4f86ffffd39a0e7200c9d183dc0ad363126dda15521a27f491087da9c846ecec7c8fa8484c714a720e73b8375cfd7f7fcb6b03cf508574d37d",
+          "sha256": "6f927a7d30ef10e723e6db5e0a92187eec4f18386cb5a19d43afcefa9380b92f",
+          "sha1": "ee6956e3116053ea9f3f69c1959de8f80afec3ac",
+          "md5": "4a35c0917e6194741518b212eecdd9cd"
+        }
+      ]
+    }
+  ]
+}

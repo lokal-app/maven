@@ -1,0 +1,114 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-settings/1.0.0-rc.9/core-settings-1.0.0-rc.9.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-settings",
+    "version": "1.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-settings.aar",
+          "url": "core-settings-android-1.0.0-rc.9.aar",
+          "size": 93067,
+          "sha512": "0b784d37c0bce164b42f68341ae8191ffdaaf8d6c7b63cf0f485e21e8c5676d81b6c709e618c5d4f50d4b48975aa2f2b9382c192781efafada6aca0d949142c5",
+          "sha256": "493bb9e841d0183fba2248b5b40934864c12b04358a4deec59d5dc2c356b15f7",
+          "sha1": "89ee9f832aee6a9015e7a770ae55214474e831b3",
+          "md5": "2e2096d49a9618ad6a530625a3f5e454"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-settings.aar",
+          "url": "core-settings-android-1.0.0-rc.9.aar",
+          "size": 93067,
+          "sha512": "0b784d37c0bce164b42f68341ae8191ffdaaf8d6c7b63cf0f485e21e8c5676d81b6c709e618c5d4f50d4b48975aa2f2b9382c192781efafada6aca0d949142c5",
+          "sha256": "493bb9e841d0183fba2248b5b40934864c12b04358a4deec59d5dc2c356b15f7",
+          "sha1": "89ee9f832aee6a9015e7a770ae55214474e831b3",
+          "md5": "2e2096d49a9618ad6a530625a3f5e454"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "core-settings-android-1.0.0-rc.9-sources.jar",
+          "url": "core-settings-android-1.0.0-rc.9-sources.jar",
+          "size": 20357,
+          "sha512": "f85b72ee67b9e779c50814c67484a677a5e392941b689cc7e12e6a22c9aa1db8c38bd9d4cc2bdd7366e89ca10178d2b68881d5ae84dd0495f89d420cbaca7ec8",
+          "sha256": "bdc0b298d8b122d354f07a635ad09f7096756d29394163e8b7268eb1e16f1f6f",
+          "sha1": "465882d2b06aaa41f162d8a43793e8f3b048ac1b",
+          "md5": "9ec496f5e404b64a93db879011883967"
+        }
+      ]
+    }
+  ]
+}

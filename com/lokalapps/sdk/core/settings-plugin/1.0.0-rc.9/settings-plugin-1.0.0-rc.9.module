@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.lokalapps.sdk.core",
+    "module": "settings-plugin",
+    "version": "1.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "settings-spi",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-plugin-1.0.0-rc.9.jar",
+          "url": "settings-plugin-1.0.0-rc.9.jar",
+          "size": 7577,
+          "sha512": "14f1ab04d7550c2fbb4c8cd5f2c870599943223a4fc91f2f4f337a9929379c248de083916a14ba37ab5a9cdb5528967e6a5794edc0dfee2ca0fbdd51e18cf700",
+          "sha256": "d3b59a280f37ce9f47fa415a70b5afd0e299f983a7cb9586671a8351b1f3babc",
+          "sha1": "ff96b1c3bc4e87e319d8f22bc7c46ed843817438",
+          "md5": "b48814ef5006b04e33e7735c549e0241"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "usage-check",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "settings-spi",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-spi",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "host-android-spi",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "settings-plugin-1.0.0-rc.9.jar",
+          "url": "settings-plugin-1.0.0-rc.9.jar",
+          "size": 7577,
+          "sha512": "14f1ab04d7550c2fbb4c8cd5f2c870599943223a4fc91f2f4f337a9929379c248de083916a14ba37ab5a9cdb5528967e6a5794edc0dfee2ca0fbdd51e18cf700",
+          "sha256": "d3b59a280f37ce9f47fa415a70b5afd0e299f983a7cb9586671a8351b1f3babc",
+          "sha1": "ff96b1c3bc4e87e319d8f22bc7c46ed843817438",
+          "md5": "b48814ef5006b04e33e7735c549e0241"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "settings-plugin-1.0.0-rc.9-sources.jar",
+          "url": "settings-plugin-1.0.0-rc.9-sources.jar",
+          "size": 2447,
+          "sha512": "0597f3a63e4c1cbe0ef69fcc353c1aa948b8d2bf07c0e66a3bc8141eb9f8efd56e792619ddd4450b02a0c85f289f64e56cee47ee5137ae0d054240450018bfce",
+          "sha256": "0062a62a71f810da694f7176e8475cd550418691d27b5f7be89169459674a669",
+          "sha1": "168435597989c8c14c2737168f04905e351fb742",
+          "md5": "5b864c2d9c0602d82d8665978c536d58"
+        }
+      ]
+    }
+  ]
+}

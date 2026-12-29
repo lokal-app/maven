@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../core-settings/1.0.0-rc.9/core-settings-1.0.0-rc.9.module",
+    "group": "com.lokalapps.sdk.core",
+    "module": "core-settings",
+    "version": "1.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-settings-iosSimulatorArm64Main-1.0.0-rc.9.klib",
+          "url": "core-settings-iossimulatorarm64-1.0.0-rc.9.klib",
+          "size": 73020,
+          "sha512": "578517d2a2b8c4e0d03452394e5d9db1c900cffa4d2ab7d0b725d5c44a283493f7fc1d350d0f2bca93c9cb0094ed73c102fb54d850c1eec9de99d0183f4b887d",
+          "sha256": "bc28f5749a184a7bee07001bc299130f993a6fd15e5520817368b04570eef002",
+          "sha1": "0116dbeb24ae4e4463f52b360e57dd303e36ff7c",
+          "md5": "887904722a1c11fd054cde687e1f7b07"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "core-settings-iossimulatorarm64-1.0.0-rc.9-sources.jar",
+          "url": "core-settings-iossimulatorarm64-1.0.0-rc.9-sources.jar",
+          "size": 20296,
+          "sha512": "5de723c57b5c3ea83f361a41cfeb2a95ed4b9a641477b99a1e26300d347b5b1c2322cd12a8d1f930ce726becc8bc628dadbca76c64c1af38c0e5db4862c919a5",
+          "sha256": "6f5583733ca4972dcfeb0edddff56a60814139648e81fbe99c45fe94d2b4d299",
+          "sha1": "561e2241fe8baa4d164b151527680a03343b1962",
+          "md5": "42426f549438f7ba90d235b00a4c23b2"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-app",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        },
+        {
+          "group": "com.lokalapps.sdk.core",
+          "module": "core-logging",
+          "version": {
+            "requires": "1.0.0-rc.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "core-settings-iossimulatorarm64-1.0.0-rc.9-metadata.jar",
+          "url": "core-settings-iossimulatorarm64-1.0.0-rc.9-metadata.jar",
+          "size": 6819,
+          "sha512": "f11c3df7d15b5e4f86ffffd39a0e7200c9d183dc0ad363126dda15521a27f491087da9c846ecec7c8fa8484c714a720e73b8375cfd7f7fcb6b03cf508574d37d",
+          "sha256": "6f927a7d30ef10e723e6db5e0a92187eec4f18386cb5a19d43afcefa9380b92f",
+          "sha1": "ee6956e3116053ea9f3f69c1959de8f80afec3ac",
+          "md5": "4a35c0917e6194741518b212eecdd9cd"
+        }
+      ]
+    }
+  ]
+}
